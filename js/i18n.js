@@ -16,12 +16,8 @@
       ui: {
         skipToContent: "Skip to main content",
         avatarLabel: "Open About Me section",
-        avatarSubtitle: "SysAdmin • DevOps • GNU/Linux",
         goBackHome: "Go back",
-        openSection: "Open section",
         langSwitcherLabel: "Language switcher",
-        scrollNext: "Scroll horizontally to more tiles",
-        scrollPrev: "Scroll back to start tiles",
         previousSection: "Previous",
         nextSection: "Next",
         copyEmail: "Copy Email",
@@ -33,64 +29,79 @@
         startRegionLabel: "Portfolio Start Screen",
         tilesRegionLabel: "Portfolio sections"
       },
+      cols: {
+        col1: "PROFILE & FOCUS",
+        col2: "EDUCATION & EVIDENCE",
+        col3: "HOBBIES & CONTACT"
+      },
       tiles: {
         about: {
-          kicker: "Profile",
-          title: "About Me",
-          summary:
-            "3rd-year Computer Systems & Software student focused on GNU/Linux, System Administration, and DevOps — alongside anime, manga, and papercraft.",
-          tag1: "GNU/Linux",
-          tag2: "SysAdmin",
-          tag3: "DevOps",
-          tag4: "Papercraft"
+          kicker: "STUDENT PROFILE",
+          badge: "3RD COURSE",
+          title: "3rd-Year CS&S Student",
+          summary: "Computer Systems and Software • KBTU",
+          cta: "About Me →",
+          meta: "LINUX"
         },
-        quickInfo: {
-          kicker: "Quick Overview",
-          title: "KBTU • CS&S • 3rd Year",
-          summary:
-            "Bachelor student in Computer Systems and Software, building Linux infrastructure skills and seeking internships."
+        nextGoal: {
+          kicker: "NEXT GOAL",
+          title: "Internship Ready",
+          summary: "Seeking System Administration, DevOps, or Linux engineering internships."
         },
         education: {
-          kicker: "Academic Background",
-          title: "Education",
-          summary:
-            "KBTU — Computer Systems and Software (3rd year, Bachelor program) and prior high school foundation."
+          kicker: "KBTU • BACHELOR",
+          badge: "3RD YEAR",
+          title: "CS & S",
+          summary: "Computer Systems & Software • High School",
+          cta: "Education →"
         },
         subjects: {
-          kicker: "Learning Portfolio",
+          kicker: "SUBJECTS",
           title: "Completed Subjects",
-          summary:
-            "Web Development, Physics 1, Calculus, and foundational computer engineering coursework."
-        },
-        achievements: {
-          kicker: "Certificates",
-          title: "Achievements",
-          summary:
-            "Samsung Innovation Campus (Coding & Programming) and Huawei certificates (OpenEuler, Cloud Technology, Red Hat SysAdmin)."
-        },
-        activities: {
-          kicker: "Beyond Class",
-          title: "Extracurriculars",
-          summary:
-            "Custom Wayland Desktop Environment via GTK4, crafting anime papercraft figures, and following tech communities."
-        },
-        projects: {
-          kicker: "Skill Evidence",
-          title: "Projects",
-          summary:
-            "GTK4 Wayland DE exploration, this multilingual Metro portfolio, and Linux SysAdmin lab practice with safe public links."
+          summary: "Web Dev, Physics 1, Calculus"
         },
         plans: {
-          kicker: "Roadmap",
-          title: "Future Plans",
-          summary:
-            "Finding internships, launching a career in my specialty, and learning hands-on electronics device repair."
+          kicker: "FUTURE PLANS",
+          summary: "Specialty job & electronics repair"
+        },
+        projects: {
+          kicker: "FEATURED PROJECT",
+          title: "Wayland DE (GTK4)",
+          summary: "Personal Wayland desktop components built with GTK4 on GNU/Linux."
+        },
+        achievements: {
+          kicker: "CERTIFICATES",
+          title: "Samsung IC & Huawei",
+          summary: "Coding & Programming, OpenEuler, Cloud Tech & Red Hat SysAdmin."
+        },
+        interests: {
+          kicker: "INTERESTS",
+          badge: "LINUX",
+          summary: "SysAdmin • DevOps • GNU/Linux"
+        },
+        langs: {
+          kicker: "4 LANGUAGES"
+        },
+        craft: {
+          kicker: "CREATIVE CRAFT",
+          title: "Anime Papercrafts",
+          summary: "Precision paper modeling of anime figures as a hands-on hobby."
         },
         contact: {
-          kicker: "Safe Reach Out",
-          title: "Contact & Privacy",
-          summary:
-            "Direct email contact (fedor.hill69@gmail.com) with a short privacy statement and zero oversharing."
+          kicker: "SAFE CONTACT",
+          badge: "HR & EDU",
+          cta: "Message & Privacy →"
+        },
+        activities: {
+          kicker: "EXTRACURRICULAR",
+          summary: "Wayland DE, manga & papercraft"
+        },
+        repo: {
+          label: "Source"
+        },
+        career: {
+          kicker: "CAREER PLAN",
+          summary: "Work in CS & Software specialty and learn electronics repair"
         }
       },
       form: {
@@ -122,12 +133,8 @@
       ui: {
         skipToContent: "Перейти к основному содержанию",
         avatarLabel: "Открыть раздел «Обо мне»",
-        avatarSubtitle: "SysAdmin • DevOps • GNU/Linux",
         goBackHome: "Назад",
-        openSection: "Открыть раздел",
         langSwitcherLabel: "Выбор языка",
-        scrollNext: "Прокрутить вправо к следующим плиткам",
-        scrollPrev: "Вернуться к начальным плиткам",
         previousSection: "Назад",
         nextSection: "Далее",
         copyEmail: "Скопировать email",
@@ -139,64 +146,79 @@
         startRegionLabel: "Стартовый экран портфолио",
         tilesRegionLabel: "Разделы портфолио"
       },
+      cols: {
+        col1: "ПРОФИЛЬ И ФОКУС",
+        col2: "ОБУЧЕНИЕ И ПРОЕКТЫ",
+        col3: "ХОББИ И КОНТАКТЫ"
+      },
       tiles: {
         about: {
-          kicker: "Профиль",
-          title: "Обо мне",
-          summary:
-            "Студент 3 курса специальности «ВТиПО». Интересы: GNU/Linux, системное администрирование и DevOps, а также аниме, манга и паперкрафт.",
-          tag1: "GNU/Linux",
-          tag2: "SysAdmin",
-          tag3: "DevOps",
-          tag4: "Паперкрафт"
+          kicker: "ПРОФИЛЬ СТУДЕНТА",
+          badge: "3 КУРС",
+          title: "Студент 3 курса ВТиПО",
+          summary: "Вычислительная техника и ПО • КБТУ",
+          cta: "Обо мне →",
+          meta: "LINUX"
         },
-        quickInfo: {
-          kicker: "Кратко",
-          title: "КБТУ • ВТиПО • 3 курс",
-          summary:
-            "Студент бакалавриата по направлению вычислительной техники и ПО, развиваю навыки Linux-инфраструктуры и ищу стажировку."
+        nextGoal: {
+          kicker: "БЛИЖАЙШАЯ ЦЕЛЬ",
+          title: "Готов к стажировке",
+          summary: "Ищу стажировку в системном администрировании, DevOps или Linux."
         },
         education: {
-          kicker: "Образование",
-          title: "Обучение",
-          summary:
-            "КБТУ — Вычислительная техника и программное обеспечение (ВТиПО, 3 курс, бакалавриат) и школьная база."
+          kicker: "КБТУ • БАКАЛАВР",
+          badge: "3 КУРС",
+          title: "ВТиПО",
+          summary: "Вычислительная техника и ПО • Школа",
+          cta: "Образование →"
         },
         subjects: {
-          kicker: "Учебное портфолио",
-          title: "Пройденные предметы",
-          summary:
-            "Веб-разработка (Web Dev), Физика 1, Математический анализ и базовые инженерные дисциплины."
-        },
-        achievements: {
-          kicker: "Сертификаты",
-          title: "Достижения",
-          summary:
-            "Сертификат Samsung Innovation Campus (Coding & Programming) и сертификаты Huawei (OpenEuler, Cloud Technology, Red Hat SysAdmin)."
-        },
-        activities: {
-          kicker: "Вне учёбы",
-          title: "Внеучебная активность",
-          summary:
-            "Создание собственного окружения рабочего стола Wayland на GTK4, сборка аниме-фигурок из бумаги и чтение техно-сообществ."
-        },
-        projects: {
-          kicker: "Практика и навыки",
-          title: "Проекты",
-          summary:
-            "Эксперименты с GTK4 Wayland DE, мультиязычный сайт-портфолио в стиле Metro и практика администрирования Linux."
+          kicker: "ПРЕДМЕТЫ",
+          title: "Пройденные курсы",
+          summary: "Web Dev, Физика 1, Матанализ"
         },
         plans: {
-          kicker: "Планы",
-          title: "Планы на будущее",
-          summary:
-            "Поиск стажировок, трудоустройство по специальности и освоение практического ремонта электронных устройств."
+          kicker: "ПЛАНЫ",
+          summary: "Работа по специальности и ремонт"
+        },
+        projects: {
+          kicker: "ГЛАВНЫЙ ПРОЕКТ",
+          title: "Wayland DE (GTK4)",
+          summary: "Собственное окружение рабочего стола Wayland на GTK4 в GNU/Linux."
+        },
+        achievements: {
+          kicker: "СЕРТИФИКАТЫ",
+          title: "Samsung IC и Huawei",
+          summary: "Coding & Programming, OpenEuler, Cloud Tech и Red Hat SysAdmin."
+        },
+        interests: {
+          kicker: "ИНТЕРЕСЫ",
+          badge: "LINUX",
+          summary: "SysAdmin • DevOps • GNU/Linux"
+        },
+        langs: {
+          kicker: "4 ЯЗЫКА"
+        },
+        craft: {
+          kicker: "ТВОРЧЕСТВО",
+          title: "Паперкрафт аниме",
+          summary: "Сборка детализированных бумажных аниме-фигурок в свободное время."
         },
         contact: {
-          kicker: "Безопасная связь",
-          title: "Контакты и приватность",
-          summary:
-            "Связь по email (fedor.hill69@gmail.com), краткое уведомление о конфиденциальности и отсутствие лишних личных данных."
+          kicker: "БЕЗОПАСНАЯ СВЯЗЬ",
+          badge: "HR И ВУЗ",
+          cta: "Написать и приватность →"
+        },
+        activities: {
+          kicker: "ВНЕ УЧЁБЫ",
+          summary: "Wayland DE, манга и паперкрафт"
+        },
+        repo: {
+          label: "Код"
+        },
+        career: {
+          kicker: "КАРЬЕРНЫЙ ПЛАН",
+          summary: "Работа по специальности ВТиПО и изучение ремонта электроники"
         }
       },
       form: {
@@ -228,12 +250,8 @@
       ui: {
         skipToContent: "Негізгі мазмұнға өту",
         avatarLabel: "«Мен туралы» бөлімін ашу",
-        avatarSubtitle: "SysAdmin • DevOps • GNU/Linux",
         goBackHome: "Артқа",
-        openSection: "Бөлімді ашу",
         langSwitcherLabel: "Тілді таңдау",
-        scrollNext: "Келесі тақтайшаларға көлденең жылжу",
-        scrollPrev: "Бастапқы тақтайшаларға оралу",
         previousSection: "Алдыңғы",
         nextSection: "Келесі",
         copyEmail: "Email көшіру",
@@ -245,64 +263,79 @@
         startRegionLabel: "Портфолионың бастапқы экраны",
         tilesRegionLabel: "Портфолио бөлімдері"
       },
+      cols: {
+        col1: "ПРОФИЛЬ ЖӘНЕ БАҒЫТ",
+        col2: "БІЛІМ ЖӘНЕ ЖОБАЛАР",
+        col3: "ХОББИ ЖӘНЕ БАЙЛАНЫС"
+      },
       tiles: {
         about: {
-          kicker: "Профиль",
-          title: "Мен туралы",
-          summary:
-            "Есептеу техникасы және бағдарламалық қамтамасыз ету бағдарламасының 3-курс студенті. Қызығушылықтарым: GNU/Linux, SysAdmin, DevOps, сондай-ақ аниме, манга және паперкрафт.",
-          tag1: "GNU/Linux",
-          tag2: "SysAdmin",
-          tag3: "DevOps",
-          tag4: "Паперкрафт"
+          kicker: "СТУДЕНТ ПРОФИЛІ",
+          badge: "3-КУРС",
+          title: "3-курс ВТиПО студенті",
+          summary: "Есептеу техникасы және БҚ • ҚБТУ",
+          cta: "Мен туралы →",
+          meta: "LINUX"
         },
-        quickInfo: {
-          kicker: "Қысқаша",
-          title: "ҚБТУ • ЕТжБҚ • 3-курс",
-          summary:
-            "Бакалавриат студенті, Linux инфрақұрылымы дағдыларын дамытып, тағылымдама мүмкіндіктерін іздеймін."
+        nextGoal: {
+          kicker: "АЛДАҒЫ МАҚСАТ",
+          title: "Тағылымдамаға дайын",
+          summary: "Жүйелік әкімшілендіру, DevOps немесе Linux бағытында тағылымдама іздеймін."
         },
         education: {
-          kicker: "Білім",
-          title: "Білім жолы",
-          summary:
-            "ҚБТУ — Есептеу техникасы және бағдарламалық қамтамасыз ету (ВТиПО, 3-курс, бакалавриат) және орта мектеп негізі."
+          kicker: "ҚБТУ • БАКАЛАВР",
+          badge: "3-КУРС",
+          title: "ВТиПО",
+          summary: "Есептеу техникасы және БҚ • Мектеп",
+          cta: "Білім →"
         },
         subjects: {
-          kicker: "Оқу портфолиосы",
+          kicker: "ПӘНДЕР",
           title: "Өтілген пәндер",
-          summary:
-            "Веб-әзірлеу (Web Dev), Физика 1, Математический анализ (Calculus) және негізгі инженерлік пәндер."
-        },
-        achievements: {
-          kicker: "Сертификаттар",
-          title: "Жетістіктер",
-          summary:
-            "Samsung Innovation Campus (Coding & Programming) және Huawei сертификаттары (OpenEuler, Cloud Technology, Red Hat SysAdmin)."
-        },
-        activities: {
-          kicker: "Сабақтан тыс",
-          title: "Қосымша іс-әрекеттер",
-          summary:
-            "GTK4 көмегімен жеке Wayland жұмыс үстелі ортасын жасау, қағаздан аниме мүсіндерін (паперкрафт) құрастыру."
-        },
-        projects: {
-          kicker: "Дағды дәлелдері",
-          title: "Жобалар",
-          summary:
-            "GTK4 Wayland DE тәжірибесі, осы көптілді Metro портфолиосы және Linux жүйелік әкімшілендіру зертханалық жұмыстары."
+          summary: "Web Dev, Физика 1, Матанализ"
         },
         plans: {
-          kicker: "Бағыт",
-          title: "Болашақ жоспарлар",
-          summary:
-            "Тағылымдамадан өту, мамандығым бойынша жұмысқа орналасу және электрондық құрылғыларды жөндеуді үйрену."
+          kicker: "ЖОСПАРЛАР",
+          summary: "Мамандықпен жұмыс және жөндеу"
+        },
+        projects: {
+          kicker: "НЕГІЗГІ ЖОБА",
+          title: "Wayland DE (GTK4)",
+          summary: "GNU/Linux ортасында GTK4 арқылы жасалған жеке Wayland жұмыс үстелі."
+        },
+        achievements: {
+          kicker: "СЕРТИФИКАТТАР",
+          title: "Samsung IC және Huawei",
+          summary: "Coding & Programming, OpenEuler, Cloud Tech және Red Hat SysAdmin."
+        },
+        interests: {
+          kicker: "ҚЫЗЫҒУШЫЛЫҚ",
+          badge: "LINUX",
+          summary: "SysAdmin • DevOps • GNU/Linux"
+        },
+        langs: {
+          kicker: "4 ТІЛ"
+        },
+        craft: {
+          kicker: "ҚОЛӨНЕР",
+          title: "Аниме паперкрафт",
+          summary: "Бос уақытта қағаздан аниме мүсіндерін дәлдікпен құрастыру."
         },
         contact: {
-          kicker: "Қауіпсіз байланыс",
-          title: "Байланыс және құпиялылық",
-          summary:
-            "Тікелей электрондық пошта (fedor.hill69@gmail.com) және жеке деректерді артық жарияламайтын қысқаша құпиялылық мәлімдемесі."
+          kicker: "ҚАУІПСІЗ БАЙЛАНЫС",
+          badge: "HR / ОҚУ",
+          cta: "Хабарлама және құпиялылық →"
+        },
+        activities: {
+          kicker: "САБАҚТАН ТЫС",
+          summary: "Wayland DE, манга және паперкрафт"
+        },
+        repo: {
+          label: "Код"
+        },
+        career: {
+          kicker: "МАНСАП ЖОСПАРЫ",
+          summary: "ВТиПО мамандығы бойынша жұмыс және электрониканы жөндеуді үйрену"
         }
       },
       form: {
@@ -334,12 +367,8 @@
       ui: {
         skipToContent: "Saltar al contenido principal",
         avatarLabel: "Abrir la sección Sobre mí",
-        avatarSubtitle: "SysAdmin • DevOps • GNU/Linux",
         goBackHome: "Volver",
-        openSection: "Abrir sección",
         langSwitcherLabel: "Selector de idioma",
-        scrollNext: "Desplazar horizontalmente hacia más mosaicos",
-        scrollPrev: "Volver a los mosaicos iniciales",
         previousSection: "Anterior",
         nextSection: "Siguiente",
         copyEmail: "Copiar correo",
@@ -351,64 +380,79 @@
         startRegionLabel: "Pantalla de inicio del portafolio",
         tilesRegionLabel: "Secciones del portafolio"
       },
+      cols: {
+        col1: "PERFIL Y ENFOQUE",
+        col2: "FORMACIÓN Y LOGROS",
+        col3: "AFICIONES Y CONTACTO"
+      },
       tiles: {
         about: {
-          kicker: "Perfil",
-          title: "Sobre mí",
-          summary:
-            "Estudiante de 3.er año de Sistemas Informáticos y Software enfocado en GNU/Linux, Administración de Sistemas y DevOps — además de anime, manga y papercraft.",
-          tag1: "GNU/Linux",
-          tag2: "SysAdmin",
-          tag3: "DevOps",
-          tag4: "Papercraft"
+          kicker: "PERFIL ESTUDIANTIL",
+          badge: "3.ER AÑO",
+          title: "Estudiante de CS&S",
+          summary: "Sistemas Informáticos y Software • KBTU",
+          cta: "Sobre mí →",
+          meta: "LINUX"
         },
-        quickInfo: {
-          kicker: "Resumen rápido",
-          title: "KBTU • CS&S • 3.er año",
-          summary:
-            "Estudiante de grado en Sistemas Informáticos y Software, fortaleciendo habilidades en infraestructura Linux y buscando prácticas."
+        nextGoal: {
+          kicker: "PRÓXIMA META",
+          title: "Listo para prácticas",
+          summary: "Buscando prácticas en Administración de Sistemas, DevOps o Linux."
         },
         education: {
-          kicker: "Formación académica",
-          title: "Educación",
-          summary:
-            "KBTU — Sistemas Informáticos y Software (ВТиПО, 3.er año de grado) y formación previa de secundaria."
+          kicker: "KBTU • GRADO",
+          badge: "3.ER AÑO",
+          title: "CS & S",
+          summary: "Sistemas y Software • Secundaria",
+          cta: "Educación →"
         },
         subjects: {
-          kicker: "Portafolio académico",
-          title: "Asignaturas cursadas",
-          summary:
-            "Desarrollo Web, Física 1, Cálculo y materias troncales de ingeniería informática."
-        },
-        achievements: {
-          kicker: "Certificados",
-          title: "Logros",
-          summary:
-            "Certificado Samsung Innovation Campus (Coding & Programming) y certificados de Huawei (OpenEuler, Cloud Technology, Red Hat SysAdmin)."
-        },
-        activities: {
-          kicker: "Fuera de clase",
-          title: "Actividades extracurriculares",
-          summary:
-            "Creación de un entorno de escritorio Wayland propio con GTK4, figuras de papercraft de anime y seguimiento de comunidades técnicas."
-        },
-        projects: {
-          kicker: "Evidencia técnica",
-          title: "Proyectos",
-          summary:
-            "Exploración de entorno Wayland en GTK4, este portafolio Metro multilingüe y prácticas de laboratorio en administración Linux."
+          kicker: "MATERIAS",
+          title: "Asignaturas",
+          summary: "Web Dev, Física 1, Cálculo"
         },
         plans: {
-          kicker: "Hoja de ruta",
-          title: "Planes futuros",
-          summary:
-            "Conseguir prácticas profesionales, iniciar mi carrera en mi especialidad y aprender reparación práctica de dispositivos electrónicos."
+          kicker: "PLANES",
+          summary: "Empleo técnico y reparación"
+        },
+        projects: {
+          kicker: "PROYECTO DESTACADO",
+          title: "Wayland DE (GTK4)",
+          summary: "Componentes de escritorio Wayland propios con GTK4 en GNU/Linux."
+        },
+        achievements: {
+          kicker: "CERTIFICADOS",
+          title: "Samsung IC y Huawei",
+          summary: "Programación, OpenEuler, Cloud Tech y Red Hat SysAdmin."
+        },
+        interests: {
+          kicker: "INTERESES",
+          badge: "LINUX",
+          summary: "SysAdmin • DevOps • GNU/Linux"
+        },
+        langs: {
+          kicker: "4 IDIOMAS"
+        },
+        craft: {
+          kicker: "ARTESANÍA",
+          title: "Papercraft de anime",
+          summary: "Modelado de figuras de anime en papel como afición de precisión."
         },
         contact: {
-          kicker: "Contacto seguro",
-          title: "Contacto y privacidad",
-          summary:
-            "Correo directo (fedor.hill69@gmail.com) con una breve declaración de privacidad y sin sobreexposición de datos."
+          kicker: "CONTACTO SEGURO",
+          badge: "RRHH / EDU",
+          cta: "Mensaje y privacidad →"
+        },
+        activities: {
+          kicker: "EXTRACURRICULAR",
+          summary: "Wayland DE, manga y papercraft"
+        },
+        repo: {
+          label: "Código"
+        },
+        career: {
+          kicker: "PLAN DE CARRERA",
+          summary: "Trabajar en mi especialidad y aprender reparación electrónica"
         }
       },
       form: {

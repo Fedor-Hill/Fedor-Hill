@@ -10,14 +10,15 @@
   --border-strong: #435268;
   --text-primary: #ffffff;
   --text-secondary: #e2e8f0;
-  --text-muted: #a0aec0;
-  --accent-teal: #007377;
+  --text-muted: #9aa7b8;
+  --accent-teal: #00797b;
   --accent-blue: #0b5cab;
   --accent-rose: #a61c4b;
   --focus-ring: #ffffff;
   --radius-pill: 999px;
-  --top-controls-space: 84px;
-  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tile-radius: 2px;
+  --top-controls-space: 78px;
+  --transition-fast: 130ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
@@ -47,7 +48,7 @@ body {
   background-color: transparent;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -100,7 +101,7 @@ body::before {
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* =========================================================
@@ -115,7 +116,7 @@ body::before {
 }
 
 .floating-controls__inner {
-  max-width: 1540px;
+  max-width: 1360px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -268,7 +269,7 @@ body::before {
 /* Windows 8.1 Start tile slide-in cascade */
 @keyframes win8TileSlide {
   from {
-    transform: translateX(48px) scale(0.96);
+    transform: translateX(42px) scale(0.97);
   }
   to {
     transform: translateX(0) scale(1);
@@ -276,21 +277,171 @@ body::before {
 }
 
 .start-view.is-tile-cascade .metro-tile {
-  animation: win8TileSlide 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: win8TileSlide 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.start-view.is-tile-cascade .metro-tile:nth-child(1) { animation-delay: 0ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(2) { animation-delay: 25ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(3) { animation-delay: 45ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(4) { animation-delay: 65ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(5) { animation-delay: 85ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(6) { animation-delay: 105ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(7) { animation-delay: 125ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(8) { animation-delay: 145ms; }
-.start-view.is-tile-cascade .metro-tile:nth-child(9) { animation-delay: 165ms; }
+.start-view.is-tile-cascade .metro-col:nth-child(1) .metro-tile { animation-delay: 20ms; }
+.start-view.is-tile-cascade .metro-col:nth-child(2) .metro-tile { animation-delay: 70ms; }
+.start-view.is-tile-cascade .metro-col:nth-child(3) .metro-tile { animation-delay: 120ms; }
 
 /* =========================================================
-   COLORFUL SOLID WINDOWS 8.1 METRO TILES & SHAPES
+   3-COLUMN SQUARE METRO BOARD
+   ========================================================= */
+.start-layout {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 22px 24px 36px;
+}
+
+.metro-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.metro-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metro-col__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background-color: #131820;
+  border: 1px solid #2b3545;
+  border-radius: var(--tile-radius);
+}
+
+.metro-col__title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metro-col__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #9aa7b8;
+  flex-shrink: 0;
+}
+
+.metro-col__grid {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Column 1 sub-grid: 2 equal columns, rows grow automatically to fit any language */
+.metro-col__grid--1 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.col1-hero {
+  grid-column: 1 / 3;
+  min-height: 158px;
+}
+
+.col1-mid {
+  grid-column: 1 / 3;
+  min-height: 96px;
+}
+
+.col1-edu {
+  grid-column: 1 / 2;
+  grid-row: 3 / 5;
+  min-height: 186px;
+}
+
+.col1-subjects {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+  min-height: 88px;
+}
+
+.col1-plans {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+  min-height: 88px;
+}
+
+/* Column 2 sub-grid: 2 equal columns */
+.metro-col__grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.col2-project {
+  grid-column: 1 / 3;
+  min-height: 170px;
+}
+
+.col2-certs {
+  grid-column: 1 / 3;
+  min-height: 162px;
+}
+
+.col2-interests {
+  grid-column: 1 / 2;
+  min-height: 108px;
+}
+
+.col2-langs {
+  grid-column: 2 / 3;
+  min-height: 108px;
+}
+
+/* Column 3 sub-grid: 4 sub-columns so bottom-right holds 2 small squares */
+.metro-col__grid--3 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.col3-craft {
+  grid-column: 1 / 5;
+  min-height: 158px;
+}
+
+.col3-contact {
+  grid-column: 1 / 3;
+  grid-row: 2 / 4;
+  min-height: 186px;
+}
+
+.col3-extra {
+  grid-column: 3 / 5;
+  grid-row: 2 / 3;
+  min-height: 88px;
+}
+
+.col3-gh {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+  min-height: 88px;
+}
+
+.col3-repo {
+  grid-column: 4 / 5;
+  grid-row: 3 / 4;
+  min-height: 88px;
+}
+
+.col3-career {
+  grid-column: 1 / 5;
+  min-height: 96px;
+}
+
+/* =========================================================
+   SQUARE SOLID WINDOWS 8.1 METRO TILES
    ========================================================= */
 .metro-tile {
   position: relative;
@@ -298,25 +449,29 @@ body::before {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 20px 22px;
+  min-width: 0;
+  padding: 15px 16px;
+  border-radius: var(--tile-radius);
   border: 2px solid transparent;
   color: #ffffff;
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
+  overflow-wrap: break-word;
+  word-break: break-word;
   transform-origin: center center;
   transition:
-    transform 130ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 130ms ease-out,
-    border-color 130ms ease-out;
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 120ms ease-out,
+    border-color 120ms ease-out;
 }
 
-/* Windows 8.1 Start hover frame + 3D perspective press */
 .metro-tile:hover {
-  border-color: rgba(255, 255, 255, 0.88);
-  transform: perspective(900px) translateZ(6px) scale(1.015);
+  border-color: #ffffff;
+  transform: perspective(900px) scale(1.015);
   z-index: 2;
 }
 
@@ -324,280 +479,245 @@ body::before {
   transform: perspective(900px) scale(0.965) rotateX(2deg);
 }
 
-/* Distinct solid Windows 8.1 Metro colors + varied geometric shapes */
-.metro-tile--about {
-  background-color: #a61c4b;
-  border-radius: 32px 6px 32px 6px;
+/* Solid Windows 8.1 Color Palette (Zero gradients, high contrast) */
+.metro-tile--purple {
+  background-color: #6e32c9;
 }
-.metro-tile--about:hover {
-  background-color: #bd2257;
-}
-
-.metro-tile--quick-info {
-  background-color: #0b5cab;
-  border-radius: 6px 24px 6px 24px;
-}
-.metro-tile--quick-info:hover {
-  background-color: #0e6bc6;
+.metro-tile--purple:hover {
+  background-color: #7c3fe0;
 }
 
-.metro-tile--education {
-  background-color: #007377;
-  border-radius: 6px 34px 6px 6px;
+.metro-tile--slate {
+  background-color: #212832;
 }
-.metro-tile--education:hover {
-  background-color: #00888c;
-}
-
-.metro-tile--achievements {
-  background-color: #a34e00;
-  border-radius: 28px 28px 6px 6px;
-}
-.metro-tile--achievements:hover {
-  background-color: #ba5900;
+.metro-tile--slate:hover {
+  background-color: #2a3340;
 }
 
-.metro-tile--projects {
-  background-color: #194d80;
-  border-radius: 6px 6px 34px 6px;
+.metro-tile--dark {
+  background-color: #19202a;
 }
-.metro-tile--projects:hover {
-  background-color: #1f5d99;
-}
-
-.metro-tile--subjects {
-  background-color: #1f6e3d;
-  border-radius: 26px 6px 26px 26px;
-}
-.metro-tile--subjects:hover {
-  background-color: #258249;
+.metro-tile--dark:hover {
+  background-color: #232c3a;
 }
 
-.metro-tile--activities {
-  background-color: #5c3494;
-  border-radius: 6px 28px 28px 6px;
+.metro-tile--teal {
+  background-color: #00797b;
 }
-.metro-tile--activities:hover {
-  background-color: #6b3ead;
-}
-
-.metro-tile--plans {
-  background-color: #00695c;
-  border-radius: 24px 24px 24px 6px;
-}
-.metro-tile--plans:hover {
-  background-color: #007d6d;
+.metro-tile--teal:hover {
+  background-color: #008d90;
 }
 
-.metro-tile--contact {
-  background-color: #39419e;
-  border-radius: 26px;
+.metro-tile--cobalt {
+  background-color: #2052e0;
 }
-.metro-tile--contact:hover {
-  background-color: #444eb8;
+.metro-tile--cobalt:hover {
+  background-color: #2c62f5;
 }
 
-.tile-header {
+.metro-tile--red {
+  background-color: #c41414;
+}
+.metro-tile--red:hover {
+  background-color: #db1b1b;
+}
+
+.metro-tile--green {
+  background-color: #0d7d0d;
+}
+.metro-tile--green:hover {
+  background-color: #129112;
+}
+
+.metro-tile--orange {
+  background-color: #b55300;
+}
+.metro-tile--orange:hover {
+  background-color: #cc5e00;
+}
+
+.metro-tile--winblue {
+  background-color: #0067b8;
+}
+.metro-tile--winblue:hover {
+  background-color: #0078d7;
+}
+
+.metro-tile--link {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 8px;
+}
+
+.tile-top,
+.tile-bottom {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .tile-kicker {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.88);
+  min-width: 0;
 }
 
-.tile-arrow {
-  font-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.85);
-  transition: transform var(--transition-fast);
+.tile-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
 }
 
-.metro-tile:hover .tile-arrow {
-  transform: translate(3px, -3px);
+.tile-dots {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+}
+
+.tile-hero-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tile-monogram {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--tile-radius);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.tile-hero-copy,
+.tile-body-stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .tile-title {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.2;
   color: #ffffff;
 }
 
-.tile-title--hero {
-  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+.tile-title--lg {
+  font-size: 1.24rem;
+}
+
+.tile-title--xl {
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+}
+
+.tile-title--sm {
+  font-size: 0.96rem;
 }
 
 .tile-summary {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   color: rgba(255, 255, 255, 0.92);
-  line-height: 1.46;
+  line-height: 1.38;
+}
+
+.tile-summary--sm {
+  font-size: 0.78rem;
+}
+
+.tile-summary--bright {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tile-summary--mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #ffffff;
+}
+
+.tile-cta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.tile-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .tile-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .tile-tags li {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 3px 8px;
+  border-radius: var(--tile-radius);
+  background-color: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 }
 
-.tile-cta {
-  margin-top: auto;
-  padding-top: 4px;
-  font-size: 0.82rem;
+.tile-mail-icon {
+  margin: auto 0;
+  color: #ffffff;
+}
+
+.tile-social-icon {
+  color: #ffffff;
+}
+
+.tile-small-label {
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
   color: #ffffff;
 }
 
 /* =========================================================
-   DESKTOP LAYOUT (>= 900px): Horizontal Metro Canvas
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    ========================================================= */
-@media (min-width: 900px) {
-  .start-layout {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: calc(100vh - var(--top-controls-space));
-    min-height: 510px;
-    max-width: 1560px;
-    margin: 0 auto;
-    padding: 18px 66px 24px 28px;
-  }
-
-  .metro-canvas {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-columns: 330px 275px 275px 275px 275px;
-    grid-template-rows: minmax(165px, 1.12fr) minmax(74px, 0.44fr) minmax(130px, 0.82fr);
-    gap: 16px;
-    width: 100%;
-    height: min(540px, calc(100vh - var(--top-controls-space) - 54px));
-    min-height: 430px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 6px 12px 12px 6px;
-    scrollbar-width: thin;
-    scrollbar-color: #008a8e #131820;
-  }
-
-  .metro-canvas::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .metro-canvas::-webkit-scrollbar-track {
-    background-color: #131820;
-    border-radius: 999px;
-  }
-
-  .metro-canvas::-webkit-scrollbar-thumb {
-    background-color: #008a8e;
-    border-radius: 999px;
-  }
-
-  /* Column 1: About Me (top/middle) + Quick Info ("Some Info Here", bottom) */
-  .metro-tile--about {
-    grid-column: 1 / 2;
-    grid-row: 1 / 3;
-  }
-
-  .metro-tile--quick-info {
-    grid-column: 1 / 2;
-    grid-row: 3 / 4;
-    padding: 16px 20px;
-  }
-
-  /* Columns 2 & 3: Primary Metro Grid */
-  .metro-tile--education {
-    grid-column: 2 / 4;
-    grid-row: 1 / 2;
-  }
-
-  .metro-tile--achievements {
-    grid-column: 2 / 3;
-    grid-row: 2 / 4;
-  }
-
-  .metro-tile--projects {
-    grid-column: 3 / 4;
-    grid-row: 2 / 4;
-  }
-
-  /* Columns 4 & 5: Horizontal Scroll Area */
-  .metro-tile--subjects {
-    grid-column: 4 / 5;
-    grid-row: 1 / 2;
-  }
-
-  .metro-tile--activities {
-    grid-column: 4 / 5;
-    grid-row: 2 / 4;
-  }
-
-  .metro-tile--plans {
-    grid-column: 5 / 6;
-    grid-row: 1 / 2;
-  }
-
-  .metro-tile--contact {
-    grid-column: 5 / 6;
-    grid-row: 2 / 4;
-  }
-
-  /* Right-Edge Solid Metro Scroll Button (No gradient) */
-  .scroll-rail-btn {
-    position: absolute;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: min(510px, calc(100vh - var(--top-controls-space) - 76px));
-    min-height: 340px;
-    border: 2px solid transparent;
-    border-radius: var(--radius-pill);
-    background-color: #007377;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast);
-  }
-
-  .scroll-rail-btn:hover {
-    background-color: #008c91;
-    border-color: #ffffff;
-  }
-
-  .scroll-rail-btn[data-direction="prev"] .scroll-rail-btn__icon {
-    transform: rotate(180deg);
+@media (max-width: 1120px) {
+  .metro-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* =========================================================
-   MOBILE & TABLET LAYOUT (< 900px): Vertical Tile Grid
-   ========================================================= */
-@media (max-width: 899px) {
+@media (max-width: 720px) {
   .floating-controls {
     padding: 12px 14px 0;
   }
@@ -622,31 +742,43 @@ body::before {
   }
 
   .start-layout {
-    padding: 18px 16px 32px;
+    padding: 18px 14px 32px;
   }
 
-  .metro-canvas {
-    display: grid;
+  .metro-board {
     grid-template-columns: 1fr;
-    gap: 14px;
-    width: 100%;
-    max-width: 640px;
+    gap: 20px;
+    max-width: 560px;
     margin: 0 auto;
   }
+}
 
-  .metro-tile--quick-info,
-  .scroll-rail-btn {
-    display: none;
+@media (max-width: 400px) {
+  .metro-col__grid--1,
+  .metro-col__grid--2,
+  .metro-col__grid--3 {
+    grid-template-columns: 1fr;
   }
 
-  .metro-tile--about { order: 1; }
-  .metro-tile--education { order: 2; }
-  .metro-tile--subjects { order: 3; }
-  .metro-tile--achievements { order: 4; }
-  .metro-tile--activities { order: 5; }
-  .metro-tile--projects { order: 6; }
-  .metro-tile--plans { order: 7; }
-  .metro-tile--contact { order: 8; }
+  .col1-hero,
+  .col1-mid,
+  .col1-edu,
+  .col1-subjects,
+  .col1-plans,
+  .col2-project,
+  .col2-certs,
+  .col2-interests,
+  .col2-langs,
+  .col3-craft,
+  .col3-contact,
+  .col3-extra,
+  .col3-gh,
+  .col3-repo,
+  .col3-career {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 92px;
+  }
 }
 
 /* =========================================================
@@ -660,7 +792,7 @@ body::before {
   max-width: 980px;
   margin: 0 auto;
   padding: clamp(22px, 4vw, 38px);
-  border-radius: 18px;
+  border-radius: var(--tile-radius);
   border: 2px solid var(--border-subtle);
   background-color: var(--surface-section);
 }
@@ -703,7 +835,7 @@ body::before {
 
 .info-card {
   padding: 20px;
-  border-radius: 14px;
+  border-radius: var(--tile-radius);
   background-color: var(--surface-card);
   border: 1px solid var(--border-subtle);
   display: flex;
@@ -721,8 +853,8 @@ body::before {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 4px 11px;
-  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  border-radius: var(--tile-radius);
   background-color: var(--accent-teal);
   color: #ffffff;
 }
@@ -767,8 +899,8 @@ body::before {
 .pill-list li {
   font-size: 0.82rem;
   font-weight: 600;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  border-radius: var(--tile-radius);
   background-color: #252f3d;
   border: 1px solid #39475b;
   color: #ffffff;
@@ -787,7 +919,7 @@ body::before {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--tile-radius);
   font: inherit;
   font-size: 0.9rem;
   font-weight: 700;
@@ -842,7 +974,7 @@ body::before {
 .form-field textarea {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--tile-radius);
   border: 1px solid var(--border-strong);
   background-color: var(--surface-input);
   color: var(--text-primary);
@@ -880,7 +1012,7 @@ body::before {
 
 .privacy-box {
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--tile-radius);
   background-color: #132126;
   border: 1px solid #22464d;
   color: var(--text-secondary);

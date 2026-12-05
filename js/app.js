@@ -19,7 +19,7 @@
     langButtons: Array.from(document.querySelectorAll(".lang-btn")),
     startView: document.getElementById("start-view"),
     metroCanvas: document.getElementById("metro-canvas"),
-    scrollRailBtn: document.getElementById("scroll-next-btn"),
+    cycleLangTile: document.getElementById("cycle-lang-tile"),
     sectionView: document.getElementById("section-view"),
     sectionShell: document.getElementById("section-shell"),
     srAnnouncer: document.getElementById("sr-announcer"),
@@ -90,7 +90,6 @@
       btn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
     });
 
-    updateScrollRailState();
     updateDocumentMeta();
   }
 
@@ -437,7 +436,6 @@
         previousView !== "home" ? "left" : null,
         true
       );
-      updateScrollRailState();
       if (previousView !== "home" && opts.focusTarget !== false) {
         const focusEl =
           state.lastTriggerEl && document.body.contains(state.lastTriggerEl)
@@ -497,29 +495,10 @@
     announce(I18n.t(state.lang, "ui.languageChanged"));
   }
 
-  function updateScrollRailState() {
-    if (!els.metroCanvas || !els.scrollRailBtn) return;
-    const maxScroll = Math.max(0, els.metroCanvas.scrollWidth - els.metroCanvas.clientWidth);
-    const atEnd = maxScroll > 8 && els.metroCanvas.scrollLeft >= maxScroll - 24;
-    const direction = atEnd ? "prev" : "next";
-    els.scrollRailBtn.setAttribute("data-direction", direction);
-    els.scrollRailBtn.setAttribute(
-      "aria-label",
-      I18n.t(state.lang, direction === "prev" ? "ui.scrollPrev" : "ui.scrollNext")
-    );
-  }
-
-  function handleScrollRailClick() {
-    if (!els.metroCanvas) return;
-    const direction = els.scrollRailBtn.getAttribute("data-direction");
-    const behavior = prefersReducedMotion() ? "auto" : "smooth";
-
-    if (direction === "prev") {
-      els.metroCanvas.scrollTo({ left: 0, behavior: behavior });
-    } else {
-      const step = Math.max(360, Math.round(els.metroCanvas.clientWidth * 0.55));
-      els.metroCanvas.scrollBy({ left: step, behavior: behavior });
-    }
+  function cycleLanguage() {
+    const order = I18n.SUPPORTED_LANGS;
+    const nextIdx = (order.indexOf(state.lang) + 1) % order.length;
+    setLanguage(order[nextIdx]);
   }
 
   function bindEvents() {
@@ -528,6 +507,10 @@
         setLanguage(btn.getAttribute("data-lang"));
       });
     });
+
+    if (els.cycleLangTile) {
+      els.cycleLangTile.addEventListener("click", cycleLanguage);
+    }
 
     els.tileTriggers.forEach(function (trigger) {
       trigger.addEventListener("click", function () {
@@ -542,27 +525,6 @@
     els.backHomeBtn.addEventListener("click", function () {
       navigateTo("home");
     });
-
-    if (els.scrollRailBtn) {
-      els.scrollRailBtn.addEventListener("click", handleScrollRailClick);
-    }
-
-    if (els.metroCanvas) {
-      els.metroCanvas.addEventListener("scroll", updateScrollRailState, { passive: true });
-      els.metroCanvas.addEventListener(
-        "wheel",
-        function (event) {
-          if (window.innerWidth < 900) return;
-          if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-            els.metroCanvas.scrollLeft += event.deltaY;
-            event.preventDefault();
-          }
-        },
-        { passive: false }
-      );
-    }
-
-    window.addEventListener("resize", updateScrollRailState);
 
     window.addEventListener("hashchange", function () {
       const parsed = parseHashSection();

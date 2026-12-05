@@ -6,7 +6,7 @@
   <title>Fedor Hill — Personal Portfolio</title>
   <meta name="description" content="Personal portfolio of Fedor Hill: Computer Systems and Software (KBTU, 3rd year), System Administration, DevOps, GNU/Linux, certificates, projects, and future plans.">
   <meta name="theme-color" content="#0d1117">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23007377'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EFH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2300797b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EFH%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/i18n.js" defer></script>
   <script src="js/content.js" defer></script>
@@ -27,8 +27,8 @@
         >
           <span class="avatar-badge" aria-hidden="true">
             <svg viewBox="0 0 56 56" width="52" height="52" focusable="false">
-              <rect x="0" y="0" width="56" height="56" rx="14" fill="#a61c4b" />
-              <rect x="3" y="3" width="50" height="50" rx="11" fill="#131820" />
+              <rect x="0" y="0" width="56" height="56" rx="28" fill="#6e32c9" />
+              <rect x="3" y="3" width="50" height="50" rx="25" fill="#131820" />
               <path d="M15 17h12v4.5h-7v4.5h6v4.5h-6V39h-5V17zm16 0h5v9h6v-9h5v22h-5v-8.5h-6V39h-5V17z" fill="#ffffff" />
             </svg>
           </span>
@@ -59,7 +59,7 @@
   </header>
 
   <main id="main-content" class="app-main" tabindex="-1">
-    <!-- Start Screen: Horizontal Metro Canvas on Desktop, Vertical Tile Grid on Mobile -->
+    <!-- Start Screen: 3-Column Square Metro Grid -->
     <section
       id="start-view"
       class="start-view"
@@ -68,181 +68,276 @@
       <div class="start-layout">
         <div
           id="metro-canvas"
-          class="metro-canvas"
+          class="metro-board"
           role="region"
           aria-label="Portfolio sections"
         >
-          <!-- Tile 1: About Me (Left Main Block on Desktop, Tile 1 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--about"
-            data-section="about"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.about.kicker">Profile</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
+          <!-- COLUMN 01: PROFILE & FOCUS -->
+          <div class="metro-col">
+            <div class="metro-col__head">
+              <span class="metro-col__title" data-i18n="cols.col1">PROFILE &amp; FOCUS</span>
+              <span class="metro-col__num" aria-hidden="true">01</span>
             </div>
-            <h1 class="tile-title tile-title--hero" data-i18n="tiles.about.title">About Me</h1>
-            <p class="tile-summary" data-i18n="tiles.about.summary">
-              3rd-year Computer Systems &amp; Software student focused on GNU/Linux, System Administration, and DevOps — alongside anime, manga, and papercraft.
-            </p>
-            <ul class="tile-tags" aria-hidden="true">
-              <li data-i18n="tiles.about.tag1">GNU/Linux</li>
-              <li data-i18n="tiles.about.tag2">SysAdmin</li>
-              <li data-i18n="tiles.about.tag3">DevOps</li>
-              <li data-i18n="tiles.about.tag4">Papercraft</li>
-            </ul>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
 
-          <!-- Desktop Lower-Left Quick Info Block ("Some Info Here") -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--quick-info"
-            data-section="education"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.quickInfo.kicker">Quick Overview</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h2 class="tile-title" data-i18n="tiles.quickInfo.title">KBTU • ВТиПО • 3rd Year</h2>
-            <p class="tile-summary" data-i18n="tiles.quickInfo.summary">
-              Bachelor student in Computer Systems and Software, building Linux infrastructure skills and seeking internships.
-            </p>
-          </button>
+            <div class="metro-col__grid metro-col__grid--1">
+              <!-- Wide Purple: About Me -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--purple col1-hero"
+                data-section="about"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.about.kicker">STUDENT PROFILE</span>
+                  <span class="tile-badge" data-i18n="tiles.about.badge">3RD COURSE</span>
+                </div>
+                <div class="tile-hero-row">
+                  <span class="tile-monogram" aria-hidden="true">CS</span>
+                  <div class="tile-hero-copy">
+                    <h1 class="tile-title tile-title--lg" data-i18n="tiles.about.title">3rd-Year CS&amp;S Student</h1>
+                    <p class="tile-summary" data-i18n="tiles.about.summary">Computer Systems and Software • KBTU</p>
+                  </div>
+                </div>
+                <div class="tile-bottom">
+                  <span class="tile-cta" data-i18n="tiles.about.cta">About Me →</span>
+                  <span class="tile-meta" data-i18n="tiles.about.meta">LINUX</span>
+                </div>
+              </button>
 
-          <!-- Tile 2: Education (Top Wide Grid Tile on Desktop, Tile 2 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--education"
-            data-section="education"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.education.kicker">Academic Background</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h2 class="tile-title" data-i18n="tiles.education.title">Education</h2>
-            <p class="tile-summary" data-i18n="tiles.education.summary">
-              KBTU — Computer Systems and Software (ВТиПО, 3rd year, Bachelor program) and prior high school foundation.
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
+              <!-- Wide Slate: Next Goal / Future Plans -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--slate col1-mid"
+                data-section="plans"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.nextGoal.kicker">NEXT GOAL</span>
+                  <span class="tile-dots" aria-hidden="true">••••</span>
+                </div>
+                <h2 class="tile-title" data-i18n="tiles.nextGoal.title">Internship Ready</h2>
+                <p class="tile-summary" data-i18n="tiles.nextGoal.summary">Seeking System Administration, DevOps, or Linux engineering internships.</p>
+              </button>
 
-          <!-- Tile 3: Completed Subjects (Horizontal Scroll Area on Desktop, Tile 3 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--subjects"
-            data-section="subjects"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.subjects.kicker">Learning Portfolio</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h2 class="tile-title" data-i18n="tiles.subjects.title">Completed Subjects</h2>
-            <p class="tile-summary" data-i18n="tiles.subjects.summary">
-              Web Development, Physics 1, Calculus, and core computer engineering coursework.
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
+              <!-- Tall Left Teal: Education (KBTU & School) -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--teal col1-edu"
+                data-section="education"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.education.kicker">KBTU • BACHELOR</span>
+                  <span class="tile-badge" data-i18n="tiles.education.badge">3RD YEAR</span>
+                </div>
+                <div class="tile-body-stack">
+                  <h2 class="tile-title tile-title--xl" data-i18n="tiles.education.title">CS &amp; S</h2>
+                  <p class="tile-summary" data-i18n="tiles.education.summary">Computer Systems &amp; Software • High School</p>
+                </div>
+                <div class="tile-bottom">
+                  <span class="tile-cta" data-i18n="tiles.education.cta">Education →</span>
+                </div>
+              </button>
 
-          <!-- Tile 4: Achievements (Bottom Left Grid Tile on Desktop, Tile 4 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--achievements"
-            data-section="achievements"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.achievements.kicker">Certificates</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h2 class="tile-title" data-i18n="tiles.achievements.title">Achievements</h2>
-            <p class="tile-summary" data-i18n="tiles.achievements.summary">
-              Samsung Innovation Campus (Coding &amp; Programming) and Huawei certificates (OpenEuler, Cloud Technology, Red Hat SysAdmin).
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
+              <!-- Right Top Blue: Completed Subjects -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--cobalt col1-subjects"
+                data-section="subjects"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.subjects.kicker">SUBJECTS</span>
+                  <svg class="tile-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                </div>
+                <h2 class="tile-title tile-title--sm" data-i18n="tiles.subjects.title">Completed Subjects</h2>
+                <p class="tile-summary tile-summary--sm" data-i18n="tiles.subjects.summary">Web Dev, Physics 1, Calculus</p>
+              </button>
 
-          <!-- Tile 5: Extracurriculars (Horizontal Scroll Area on Desktop, Tile 5 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--activities"
-            data-section="activities"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.activities.kicker">Beyond Class</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
+              <!-- Right Bottom Slate: Future Plans -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--dark col1-plans"
+                data-section="plans"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.plans.kicker">FUTURE PLANS</span>
+                  <span class="tile-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="tile-summary tile-summary--bright" data-i18n="tiles.plans.summary">Specialty job &amp; electronics repair</p>
+              </button>
             </div>
-            <h2 class="tile-title" data-i18n="tiles.activities.title">Extracurriculars</h2>
-            <p class="tile-summary" data-i18n="tiles.activities.summary">
-              Custom Wayland Desktop Environment in GTK4, crafting anime papercraft figures, and following tech communities.
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
+          </div>
 
-          <!-- Tile 6: Projects (Bottom Right Grid Tile on Desktop, Tile 6 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--projects"
-            data-section="projects"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.projects.kicker">Skill Evidence</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
+          <!-- COLUMN 02: EDUCATION & EVIDENCE -->
+          <div class="metro-col">
+            <div class="metro-col__head">
+              <span class="metro-col__title" data-i18n="cols.col2">EDUCATION &amp; EVIDENCE</span>
+              <span class="metro-col__num" aria-hidden="true">02</span>
             </div>
-            <h2 class="tile-title" data-i18n="tiles.projects.title">Projects</h2>
-            <p class="tile-summary" data-i18n="tiles.projects.summary">
-              GTK4 Wayland DE exploration, this multilingual Metro portfolio, and Linux SysAdmin lab practice with safe links.
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
 
-          <!-- Tile 7: Future Plans (Horizontal Scroll Area on Desktop, Tile 7 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--plans"
-            data-section="plans"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.plans.kicker">Roadmap</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h2 class="tile-title" data-i18n="tiles.plans.title">Future Plans</h2>
-            <p class="tile-summary" data-i18n="tiles.plans.summary">
-              Finding internships, launching a career in my specialty, and learning hands-on electronics device repair.
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
+            <div class="metro-col__grid metro-col__grid--2">
+              <!-- Wide Teal: Featured Project -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--teal col2-project"
+                data-section="projects"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.projects.kicker">FEATURED PROJECT</span>
+                  <span class="tile-dots" aria-hidden="true">•••</span>
+                </div>
+                <div class="tile-body-stack">
+                  <h2 class="tile-title tile-title--lg" data-i18n="tiles.projects.title">Wayland DE (GTK4)</h2>
+                  <p class="tile-summary" data-i18n="tiles.projects.summary">Personal Wayland desktop components built with GTK4 on GNU/Linux.</p>
+                </div>
+                <ul class="tile-tags" aria-hidden="true">
+                  <li>GTK4</li>
+                  <li>Wayland</li>
+                  <li>GNU/Linux</li>
+                </ul>
+              </button>
 
-          <!-- Tile 8: Contact & Privacy (Horizontal Scroll Area on Desktop, Tile 8 on Mobile) -->
-          <button
-            type="button"
-            class="metro-tile metro-tile--contact"
-            data-section="contact"
-          >
-            <div class="tile-header">
-              <span class="tile-kicker" data-i18n="tiles.contact.kicker">Safe Reach Out</span>
-              <span class="tile-arrow" aria-hidden="true">↗</span>
+              <!-- Wide Dark Slate: Achievements / Certificates -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--dark col2-certs"
+                data-section="achievements"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.achievements.kicker">CERTIFICATES</span>
+                  <span class="tile-dots" aria-hidden="true">•••</span>
+                </div>
+                <div class="tile-body-stack">
+                  <h2 class="tile-title tile-title--lg" data-i18n="tiles.achievements.title">Samsung IC &amp; Huawei</h2>
+                  <p class="tile-summary" data-i18n="tiles.achievements.summary">Coding &amp; Programming, OpenEuler, Cloud Tech &amp; Red Hat SysAdmin.</p>
+                </div>
+              </button>
+
+              <!-- Bottom Left Teal: Core Interests -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--teal col2-interests"
+                data-section="about"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.interests.kicker">INTERESTS</span>
+                  <span class="tile-badge" data-i18n="tiles.interests.badge">LINUX</span>
+                </div>
+                <p class="tile-summary tile-summary--mono" data-i18n="tiles.interests.summary">SysAdmin • DevOps • GNU/Linux</p>
+              </button>
+
+              <!-- Bottom Right Red: 4 Languages Switcher Tile -->
+              <button
+                type="button"
+                id="cycle-lang-tile"
+                class="metro-tile metro-tile--red col2-langs"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.langs.kicker">4 LANGUAGES</span>
+                  <span class="tile-badge">UTF-8</span>
+                </div>
+                <p class="tile-summary tile-summary--bright">EN • RU • KK • ES</p>
+              </button>
             </div>
-            <h2 class="tile-title" data-i18n="tiles.contact.title">Contact &amp; Privacy</h2>
-            <p class="tile-summary" data-i18n="tiles.contact.summary">
-              Direct email contact (fedor.hill69@gmail.com) with a short privacy statement and zero oversharing.
-            </p>
-            <span class="tile-cta" data-i18n="ui.openSection">Open section</span>
-          </button>
+          </div>
+
+          <!-- COLUMN 03: PROJECTS, HOBBIES & CONTACT -->
+          <div class="metro-col">
+            <div class="metro-col__head">
+              <span class="metro-col__title" data-i18n="cols.col3">HOBBIES &amp; CONTACT</span>
+              <span class="metro-col__num" aria-hidden="true">03</span>
+            </div>
+
+            <div class="metro-col__grid metro-col__grid--3">
+              <!-- Wide Purple: Creative Craft / Papercraft -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--purple col3-craft"
+                data-section="activities"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.craft.kicker">CREATIVE CRAFT</span>
+                  <span class="tile-dots" aria-hidden="true">•••</span>
+                </div>
+                <div class="tile-body-stack">
+                  <h2 class="tile-title tile-title--lg" data-i18n="tiles.craft.title">Anime Papercrafts</h2>
+                  <p class="tile-summary" data-i18n="tiles.craft.summary">Precision paper modeling of anime figures as a hands-on hobby.</p>
+                </div>
+              </button>
+
+              <!-- Tall Left Green: Safe Contact & Privacy -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--green col3-contact"
+                data-section="contact"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.contact.kicker">SAFE CONTACT</span>
+                  <span class="tile-badge" data-i18n="tiles.contact.badge">HR &amp; EDU</span>
+                </div>
+                <svg class="tile-mail-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
+                  <rect x="2" y="4" width="20" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M2 6l10 7 10-7" fill="none" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <div class="tile-bottom">
+                  <span class="tile-cta" data-i18n="tiles.contact.cta">Message &amp; Privacy →</span>
+                </div>
+              </button>
+
+              <!-- Right Top Orange: Extracurriculars -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--orange col3-extra"
+                data-section="activities"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.activities.kicker">EXTRACURRICULAR</span>
+                  <span class="tile-badge">GTK4</span>
+                </div>
+                <p class="tile-summary tile-summary--bright" data-i18n="tiles.activities.summary">Wayland DE, manga &amp; papercraft</p>
+              </button>
+
+              <!-- Right Bottom Left: Safe External GitHub Profile -->
+              <a
+                class="metro-tile metro-tile--slate metro-tile--link col3-gh"
+                href="https://github.com/Fedor-Hill"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="tile-social-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z" />
+                </svg>
+                <span class="tile-small-label">GitHub</span>
+              </a>
+
+              <!-- Right Bottom Right: Safe Portfolio Repository -->
+              <a
+                class="metro-tile metro-tile--winblue metro-tile--link col3-repo"
+                href="https://github.com/Fedor-Hill/Fedor-Hill"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="tile-social-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+                  <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" />
+                </svg>
+                <span class="tile-small-label" data-i18n="tiles.repo.label">Source</span>
+              </a>
+
+              <!-- Bottom Wide Dark Slate: Career Plan -->
+              <button
+                type="button"
+                class="metro-tile metro-tile--dark col3-career"
+                data-section="plans"
+              >
+                <div class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.career.kicker">CAREER PLAN</span>
+                  <span class="tile-dots" aria-hidden="true">•••</span>
+                </div>
+                <p class="tile-summary tile-summary--bright" data-i18n="tiles.career.summary">Work in CS &amp; Software specialty and learn electronics repair</p>
+              </button>
+            </div>
+          </div>
         </div>
-
-        <!-- Desktop Right-Edge Solid Metro Horizontal Scroll Control -->
-        <button
-          type="button"
-          id="scroll-next-btn"
-          class="scroll-rail-btn"
-          data-direction="next"
-          aria-label="Scroll horizontally to more tiles"
-        >
-          <svg class="scroll-rail-btn__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
       </div>
     </section>
 
