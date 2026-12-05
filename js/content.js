@@ -665,7 +665,7 @@
             badge: "Web Portfolio",
             title: "Multilingual Metro Portfolio Website",
             text:
-              "Static, zero-dependency personal portfolio built with semantic HTML5, frosted-glass CSS Grid (desktop horizontal canvas & mobile vertical tiles), and 4-language client-side i18n (KZ/RU/EN/ES).",
+              "Static, zero-dependency personal portfolio built with semantic HTML5, solid Metro CSS Grid (desktop horizontal canvas & mobile vertical tiles), and 4-language client-side i18n (KZ/RU/EN/ES).",
             pills: ["HTML5", "CSS3", "Vanilla JS", "UTF-8 i18n", "GitHub Pages"],
             links: [
               { label: "Repository on GitHub", url: "https://github.com/Fedor-Hill/Fedor-Hill" }
@@ -701,7 +701,7 @@
             badge: "Веб-портфолио",
             title: "Мультиязычный сайт-портфолио в стиле Metro",
             text:
-              "Статический сайт без внешних зависимостей: семантический HTML5, матовый CSS Grid (горизонтальный канвас на ПК и вертикальная сетка на телефоне) и перевод на 4 языка (KZ/RU/EN/ES).",
+              "Статический сайт без внешних зависимостей: семантический HTML5, сплошная Metro-сетка на CSS Grid (горизонтальный канвас на ПК и вертикальная сетка на телефоне) и перевод на 4 языка (KZ/RU/EN/ES).",
             pills: ["HTML5", "CSS3", "Vanilla JS", "UTF-8 i18n", "GitHub Pages"],
             links: [
               { label: "Репозиторий на GitHub", url: "https://github.com/Fedor-Hill/Fedor-Hill" }
@@ -737,7 +737,7 @@
             badge: "Веб-портфолио",
             title: "Көптілді Metro стильді портфолио сайты",
             text:
-              "Сыртқы тәуелділіксіз жасалған статикалық сайт: семантикалық HTML5, күңгірт шыны эффектілі CSS Grid және 4 тілдік қолдау (KZ/RU/EN/ES).",
+              "Сыртқы тәуелділіксіз жасалған статикалық сайт: семантикалық HTML5, тұтас түсті Metro CSS Grid және 4 тілдік қолдау (KZ/RU/EN/ES).",
             pills: ["HTML5", "CSS3", "Vanilla JS", "UTF-8 i18n", "GitHub Pages"],
             links: [
               { label: "GitHub репозиторийі", url: "https://github.com/Fedor-Hill/Fedor-Hill" }
@@ -773,7 +773,7 @@
             badge: "Portafolio Web",
             title: "Portafolio Metro multilingüe",
             text:
-              "Sitio estático sin dependencias externas construido con HTML5 semántico, CSS Grid con efecto cristal esmerilado y soporte completo en 4 idiomas (KZ/RU/EN/ES).",
+              "Sitio estático sin dependencias externas construido con HTML5 semántico, CSS Grid estilo Metro con colores sólidos y soporte completo en 4 idiomas (KZ/RU/EN/ES).",
             pills: ["HTML5", "CSS3", "Vanilla JS", "UTF-8 i18n", "GitHub Pages"],
             links: [
               { label: "Repositorio en GitHub", url: "https://github.com/Fedor-Hill/Fedor-Hill" }

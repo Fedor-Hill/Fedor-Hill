@@ -1,6 +1,6 @@
 # Fedor Hill — Personal Portfolio Website
 
-A static, multilingual (`KZ`, `RU`, `EN`, `ES`) Metro-inspired personal portfolio website built with semantic HTML5, modern CSS (frosted-glass tiles, horizontal desktop canvas, and vertical mobile tile grid), and vanilla JavaScript.
+A static, multilingual (`KZ`, `RU`, `EN`, `ES`) Metro-inspired personal portfolio website built with semantic HTML5, modern CSS (solid Metro tiles, horizontal desktop canvas, and vertical mobile tile grid), and vanilla JavaScript.
 
 **Live GitHub Pages URL:** [https://fedor-hill.github.io/Fedor-Hill/](https://fedor-hill.github.io/Fedor-Hill/)
 
@@ -17,7 +17,7 @@ A static, multilingual (`KZ`, `RU`, `EN`, `ES`) Metro-inspired personal portfoli
 .
 ├── index.html                  # Root entry point for GitHub Pages
 ├── css/
-│   └── styles.css              # Responsive Metro layout, frosted glass, reduced motion
+│   └── styles.css              # Responsive Metro layout, solid colors, reduced motion
 ├── js/
 │   ├── i18n.js                 # Multilingual UI strings & language persistence (kk/ru/en/es)
 │   ├── content.js              # Localized section content & safe public links

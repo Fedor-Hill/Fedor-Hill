@@ -7,8 +7,7 @@
   const state = {
     lang: I18n.resolveInitialLang(),
     activeView: "home",
-    lastTriggerEl: null,
-    transitionTimer: null
+    lastTriggerEl: null
   };
 
   const els = {
@@ -399,40 +398,17 @@
   function updateTopBarForView(viewId) {
     const isHome = viewId === "home";
     els.avatarTrigger.hidden = !isHome;
+    els.avatarTrigger.setAttribute("aria-hidden", isHome ? "false" : "true");
     els.backHomeBtn.hidden = isHome;
+    els.backHomeBtn.setAttribute("aria-hidden", isHome ? "true" : "false");
   }
 
-  function swapViews(outgoingEl, incomingEl, onShown) {
-    if (state.transitionTimer) {
-      window.clearTimeout(state.transitionTimer);
-      state.transitionTimer = null;
-    }
-
-    const instant = prefersReducedMotion();
-    if (instant) {
-      outgoingEl.hidden = true;
-      outgoingEl.classList.remove("view-leaving", "view-entering");
-      incomingEl.hidden = false;
-      incomingEl.classList.remove("view-leaving", "view-entering");
-      if (onShown) onShown();
-      return;
-    }
-
-    outgoingEl.classList.add("view-leaving");
-    state.transitionTimer = window.setTimeout(function () {
-      outgoingEl.hidden = true;
-      outgoingEl.classList.remove("view-leaving");
-
-      incomingEl.classList.add("view-entering");
-      incomingEl.hidden = false;
-
-      window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          incomingEl.classList.remove("view-entering");
-          if (onShown) onShown();
-        });
-      });
-    }, 170);
+  function triggerEnterAnimation(targetEl) {
+    if (prefersReducedMotion()) return;
+    targetEl.classList.remove("is-animating");
+    // Trigger reflow once so the CSS fade-in replays cleanly on view switch
+    void targetEl.offsetWidth;
+    targetEl.classList.add("is-animating");
   }
 
   function showView(targetView, options) {
@@ -448,36 +424,29 @@
     updateDocumentMeta();
 
     if (validTarget === "home") {
-      if (previousView !== "home" && !els.sectionView.hidden) {
-        swapViews(els.sectionView, els.startView, function () {
-          updateScrollRailState();
-          if (opts.focusTarget !== false) {
-            const focusEl =
-              state.lastTriggerEl && document.body.contains(state.lastTriggerEl)
-                ? state.lastTriggerEl
-                : els.avatarTrigger;
-            focusEl.focus();
-          }
-        });
-      } else {
-        els.sectionView.hidden = true;
-        els.startView.hidden = false;
-        updateScrollRailState();
+      els.sectionView.hidden = true;
+      els.startView.hidden = false;
+      if (previousView !== "home") {
+        triggerEnterAnimation(els.startView);
+      }
+      updateScrollRailState();
+      if (previousView !== "home" && opts.focusTarget !== false) {
+        const focusEl =
+          state.lastTriggerEl && document.body.contains(state.lastTriggerEl)
+            ? state.lastTriggerEl
+            : els.avatarTrigger;
+        focusEl.focus();
       }
       return;
     }
 
     const heading = renderSection(validTarget);
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-
-    if (previousView === "home" && !els.startView.hidden) {
-      swapViews(els.startView, els.sectionView, function () {
-        if (heading) heading.focus();
-      });
-    } else {
-      els.startView.hidden = true;
-      els.sectionView.hidden = false;
-      if (heading) heading.focus();
+    window.scrollTo(0, 0);
+    els.startView.hidden = true;
+    els.sectionView.hidden = false;
+    triggerEnterAnimation(els.sectionView);
+    if (heading) {
+      heading.focus({ preventScroll: true });
     }
   }
 
