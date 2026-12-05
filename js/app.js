@@ -4,8 +4,23 @@
   const I18n = window.PortfolioI18n;
   const Content = window.PortfolioContent;
 
+  const THEME_STORAGE_KEY = "portfolio_theme";
+
+  function resolveInitialTheme() {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "light" || saved === "dark") {
+        return saved;
+      }
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+    return "dark";
+  }
+
   const state = {
     lang: I18n.resolveInitialLang(),
+    theme: resolveInitialTheme(),
     activeView: "home",
     lastTriggerEl: null
   };
@@ -13,18 +28,66 @@
   const els = {
     html: document.documentElement,
     metaDesc: document.querySelector('meta[name="description"]'),
+    metaThemeColor: document.querySelector('meta[name="theme-color"]'),
     avatarTrigger: document.getElementById("avatar-home-trigger"),
     backHomeBtn: document.getElementById("back-home-btn"),
+    headerSectionTitle: document.getElementById("header-section-title"),
+    themeToggleBtn: document.getElementById("theme-toggle-btn"),
     langSwitcher: document.querySelector(".lang-switcher"),
     langButtons: Array.from(document.querySelectorAll(".lang-btn")),
     startView: document.getElementById("start-view"),
     metroCanvas: document.getElementById("metro-canvas"),
-    cycleLangTile: document.getElementById("cycle-lang-tile"),
     sectionView: document.getElementById("section-view"),
     sectionShell: document.getElementById("section-shell"),
     srAnnouncer: document.getElementById("sr-announcer"),
+    liveTileEls: Array.from(document.querySelectorAll("[data-live-tile]")),
     tileTriggers: Array.from(document.querySelectorAll("[data-section], [data-open-section]"))
   };
+
+  const LIVE_TILE_CONFIG = {
+    nextGoal: { interval: 4600, initialDelay: 1200, titleClass: "tile-title" },
+    projects: { interval: 5200, initialDelay: 2200, titleClass: "tile-title tile-title--lg" },
+    achievements: { interval: 4400, initialDelay: 800, titleClass: "tile-title tile-title--lg" },
+    craft: { interval: 5600, initialDelay: 3000, titleClass: "tile-title tile-title--lg" }
+  };
+
+  const liveTileControllers = [];
+
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    state.theme = isLight ? "light" : "dark";
+    if (isLight) {
+      els.html.setAttribute("data-theme", "light");
+    } else {
+      els.html.removeAttribute("data-theme");
+    }
+
+    if (els.metaThemeColor) {
+      els.metaThemeColor.setAttribute("content", isLight ? "#eef2f7" : "#0d1117");
+    }
+
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
+      els.themeToggleBtn.setAttribute(
+        "aria-label",
+        I18n.t(state.lang, isLight ? "ui.switchToDark" : "ui.switchToLight")
+      );
+      const labelNode = els.themeToggleBtn.querySelector(".theme-btn__label");
+      if (labelNode) {
+        labelNode.textContent = I18n.t(state.lang, isLight ? "ui.themeDark" : "ui.themeLight");
+      }
+    }
+  }
+
+  function toggleTheme() {
+    const nextTheme = state.theme === "light" ? "dark" : "light";
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+    applyTheme(nextTheme);
+  }
 
   function prefersReducedMotion() {
     return (
@@ -73,6 +136,192 @@
     return secGroup[state.lang] || secGroup[I18n.DEFAULT_LANG];
   }
 
+  function buildSlideElement(slideData, titleClass, isActive) {
+    const slide = el("span", isActive ? "tile-live-slide is-active" : "tile-live-slide");
+    slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+
+    const stack = el("span", "tile-body-stack");
+    stack.appendChild(el("span", titleClass, slideData.title));
+    stack.appendChild(el("span", "tile-summary", slideData.summary));
+    slide.appendChild(stack);
+
+    if (Array.isArray(slideData.tags) && slideData.tags.length > 0) {
+      const tagsList = el("span", "tile-tags");
+      tagsList.setAttribute("aria-hidden", "true");
+      slideData.tags.forEach(function (tagText) {
+        tagsList.appendChild(el("span", "tile-tag", tagText));
+      });
+      slide.appendChild(tagsList);
+    }
+
+    return slide;
+  }
+
+  function syncLiveTileHeights() {
+    liveTileControllers.forEach(function (ctrl) {
+      let maxHeight = 0;
+      ctrl.slides.forEach(function (slide) {
+        const h = slide.scrollHeight;
+        if (h > maxHeight) maxHeight = h;
+      });
+      if (maxHeight > 0) {
+        ctrl.viewport.style.height = maxHeight + "px";
+      }
+    });
+  }
+
+  function updateLiveTileDots(ctrl, animateChange) {
+    if (!ctrl.dots || ctrl.dots.length === 0) return;
+    ctrl.dots.forEach(function (dot, idx) {
+      const isCurrent = idx === ctrl.index;
+      dot.classList.toggle("is-active", isCurrent);
+      dot.classList.remove("is-changing");
+      if (isCurrent && animateChange) {
+        void dot.offsetWidth;
+        dot.classList.add("is-changing");
+        window.setTimeout(function () {
+          dot.classList.remove("is-changing");
+        }, 560);
+      }
+    });
+  }
+
+  function populateLiveTileSlides(ctrl) {
+    const items = I18n.t(state.lang, "liveTiles." + ctrl.key);
+    if (!Array.isArray(items) || items.length === 0) return;
+
+    if (ctrl.index >= items.length) {
+      ctrl.index = 0;
+    }
+
+    ctrl.viewport.textContent = "";
+    ctrl.slides = items.map(function (item, idx) {
+      const slide = buildSlideElement(item, ctrl.config.titleClass, idx === ctrl.index);
+      ctrl.viewport.appendChild(slide);
+      return slide;
+    });
+
+    if (ctrl.indicatorsEl) {
+      ctrl.indicatorsEl.textContent = "";
+      ctrl.dots = items.map(function (_item, idx) {
+        const dot = el("span", idx === ctrl.index ? "tile-live-dot is-active" : "tile-live-dot");
+        ctrl.indicatorsEl.appendChild(dot);
+        return dot;
+      });
+    }
+  }
+
+  function stepLiveTile(ctrl) {
+    if (
+      prefersReducedMotion() ||
+      document.hidden ||
+      ctrl.paused ||
+      state.activeView !== "home" ||
+      ctrl.slides.length < 2
+    ) {
+      return;
+    }
+
+    let nextIndex = ctrl.index + ctrl.direction;
+    if (nextIndex >= ctrl.slides.length) {
+      ctrl.direction = -1;
+      nextIndex = ctrl.slides.length - 2;
+    } else if (nextIndex < 0) {
+      ctrl.direction = 1;
+      nextIndex = 1;
+    }
+
+    const goingUp = ctrl.direction === 1;
+    const currentSlide = ctrl.slides[ctrl.index];
+    const nextSlide = ctrl.slides[nextIndex];
+    if (!currentSlide || !nextSlide || currentSlide === nextSlide) return;
+
+    ctrl.slides.forEach(function (s) {
+      s.classList.remove(
+        "is-animating",
+        "is-leaving-up",
+        "is-leaving-down",
+        "is-entering-from-bottom",
+        "is-entering-from-top"
+      );
+    });
+
+    nextSlide.classList.add(goingUp ? "is-entering-from-bottom" : "is-entering-from-top");
+    nextSlide.setAttribute("aria-hidden", "false");
+    void ctrl.viewport.offsetWidth;
+
+    currentSlide.classList.add("is-animating");
+    nextSlide.classList.add("is-animating");
+
+    currentSlide.classList.remove("is-active");
+    currentSlide.classList.add(goingUp ? "is-leaving-up" : "is-leaving-down");
+    currentSlide.setAttribute("aria-hidden", "true");
+
+    nextSlide.classList.remove("is-entering-from-bottom", "is-entering-from-top");
+    nextSlide.classList.add("is-active");
+
+    ctrl.index = nextIndex;
+    updateLiveTileDots(ctrl, true);
+
+    window.setTimeout(function () {
+      currentSlide.classList.remove("is-animating", "is-leaving-up", "is-leaving-down");
+      nextSlide.classList.remove("is-animating");
+    }, 600);
+  }
+
+  function initLiveTiles() {
+    els.liveTileEls.forEach(function (tileEl) {
+      const key = tileEl.getAttribute("data-live-tile");
+      const viewport = tileEl.querySelector(".tile-live-viewport");
+      const config = LIVE_TILE_CONFIG[key];
+      if (!key || !viewport || !config) return;
+
+      const ctrl = {
+        key: key,
+        tileEl: tileEl,
+        viewport: viewport,
+        indicatorsEl: tileEl.querySelector(".tile-live-indicators"),
+        dots: [],
+        config: config,
+        slides: [],
+        index: 0,
+        direction: 1,
+        paused: false
+      };
+
+      populateLiveTileSlides(ctrl);
+      liveTileControllers.push(ctrl);
+
+      tileEl.addEventListener("mouseenter", function () {
+        ctrl.paused = true;
+      });
+      tileEl.addEventListener("mouseleave", function () {
+        ctrl.paused = false;
+      });
+      tileEl.addEventListener("focusin", function () {
+        ctrl.paused = true;
+      });
+      tileEl.addEventListener("focusout", function () {
+        ctrl.paused = false;
+      });
+
+      window.setTimeout(function () {
+        stepLiveTile(ctrl);
+        window.setInterval(function () {
+          stepLiveTile(ctrl);
+        }, config.interval);
+      }, config.initialDelay);
+    });
+
+    syncLiveTileHeights();
+
+    let resizeRaf = null;
+    window.addEventListener("resize", function () {
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(syncLiveTileHeights);
+    });
+  }
+
   function applyStaticTranslations() {
     const i18nNodes = document.querySelectorAll("[data-i18n]");
     i18nNodes.forEach(function (node) {
@@ -91,6 +340,7 @@
     });
 
     updateDocumentMeta();
+    applyTheme(state.theme);
   }
 
   function el(tag, className, text) {
@@ -183,9 +433,8 @@
   function buildContactSection(sectionData) {
     const grid = el("div", "section-grid");
 
-    // Card 1: Direct Email + Copy + Privacy statement
+    // Card 1: Direct Email + Copy to clipboard
     const emailCard = el("div", "info-card");
-    emailCard.appendChild(el("span", "info-card__badge", sectionData.kicker));
     emailCard.appendChild(el("h2", "info-card__title", sectionData.emailTitle));
     emailCard.appendChild(el("p", "info-card__text", sectionData.emailText));
 
@@ -210,163 +459,35 @@
     emailCard.appendChild(actionRow);
     emailCard.appendChild(copyStatus);
 
-    const privacyBox = el("div", "privacy-box");
-    const privacyTitle = el("strong", null, sectionData.privacyTitle + ": ");
-    privacyBox.appendChild(privacyTitle);
-    privacyBox.appendChild(document.createTextNode(sectionData.privacyText));
-    emailCard.appendChild(privacyBox);
+    if (sectionData.privacyTitle && sectionData.privacyText) {
+      const privacyBox = el("div", "privacy-box");
+      privacyBox.appendChild(el("strong", null, sectionData.privacyTitle + ": "));
+      privacyBox.appendChild(document.createTextNode(sectionData.privacyText));
+      emailCard.appendChild(privacyBox);
+    }
 
     grid.appendChild(emailCard);
 
-    // Card 2: Safe client-side mailto inquiry composer with localized validation
-    const formCard = el("div", "info-card");
-    formCard.appendChild(el("h2", "info-card__title", I18n.t(state.lang, "form.title")));
-    formCard.appendChild(el("p", "info-card__text", I18n.t(state.lang, "form.subtitle")));
+    // Card 2: GitHub Profile Link
+    const githubCard = el("div", "info-card");
+    githubCard.appendChild(el("h2", "info-card__title", sectionData.githubTitle));
+    githubCard.appendChild(el("p", "info-card__text", sectionData.githubText));
 
-    const form = el("form", "contact-form");
-    form.noValidate = true;
+    const ghRow = el("div", "action-row");
+    const ghLink = el("a", "btn-primary", sectionData.githubLabel + " ↗");
+    ghLink.href = sectionData.githubUrl;
+    ghLink.target = "_blank";
+    ghLink.rel = "noopener noreferrer";
+    ghLink.setAttribute(
+      "aria-label",
+      sectionData.githubLabel + " (" + I18n.t(state.lang, "ui.externalLink") + ")"
+    );
+    ghRow.appendChild(ghLink);
+    githubCard.appendChild(ghRow);
 
-    function makeField(id, tagName, labelKey, placeholderKey) {
-      const wrap = el("div", "form-field");
-      const label = el("label", null, I18n.t(state.lang, labelKey));
-      label.setAttribute("for", id);
-      const input = document.createElement(tagName);
-      input.id = id;
-      input.name = id;
-      input.placeholder = I18n.t(state.lang, placeholderKey);
-      if (tagName === "input") {
-        input.type = "text";
-      } else {
-        input.rows = 4;
-      }
-      const err = el("p", "field-error", "");
-      err.id = id + "-error";
-      input.setAttribute("aria-describedby", err.id);
-      wrap.appendChild(label);
-      wrap.appendChild(input);
-      wrap.appendChild(err);
-      return { wrap: wrap, input: input, err: err };
-    }
-
-    const nameField = makeField("contact-name", "input", "form.nameLabel", "form.namePlaceholder");
-    const subjectField = makeField("contact-subject", "input", "form.subjectLabel", "form.subjectPlaceholder");
-    const msgField = makeField("contact-message", "textarea", "form.messageLabel", "form.messagePlaceholder");
-
-    const formStatus = el("p", "form-status", "");
-    formStatus.setAttribute("role", "status");
-
-    const submitBtn = el("button", "btn-primary", I18n.t(state.lang, "form.submitLabel"));
-    submitBtn.type = "submit";
-
-    form.appendChild(nameField.wrap);
-    form.appendChild(subjectField.wrap);
-    form.appendChild(msgField.wrap);
-    form.appendChild(submitBtn);
-    form.appendChild(formStatus);
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      let valid = true;
-
-      const nameVal = nameField.input.value.trim();
-      const subjVal = subjectField.input.value.trim();
-      const msgVal = msgField.input.value.trim();
-
-      if (!nameVal) {
-        nameField.err.textContent = I18n.t(state.lang, "form.errNameRequired");
-        nameField.input.setAttribute("aria-invalid", "true");
-        valid = false;
-      } else {
-        nameField.err.textContent = "";
-        nameField.input.removeAttribute("aria-invalid");
-      }
-
-      if (!subjVal) {
-        subjectField.err.textContent = I18n.t(state.lang, "form.errSubjectRequired");
-        subjectField.input.setAttribute("aria-invalid", "true");
-        valid = false;
-      } else {
-        subjectField.err.textContent = "";
-        subjectField.input.removeAttribute("aria-invalid");
-      }
-
-      if (msgVal.length < 10) {
-        msgField.err.textContent = I18n.t(state.lang, "form.errMessageRequired");
-        msgField.input.setAttribute("aria-invalid", "true");
-        valid = false;
-      } else {
-        msgField.err.textContent = "";
-        msgField.input.removeAttribute("aria-invalid");
-      }
-
-      if (!valid) {
-        formStatus.textContent = I18n.t(state.lang, "form.errFixFields");
-        formStatus.classList.add("form-status--error");
-        const firstInvalid = form.querySelector('[aria-invalid="true"]');
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-
-      formStatus.classList.remove("form-status--error");
-      formStatus.textContent = I18n.t(state.lang, "form.openedMailClient");
-
-      const bodyText = nameVal + ":\n\n" + msgVal;
-      const mailtoUrl =
-        "mailto:" +
-        Content.EMAIL +
-        "?subject=" +
-        encodeURIComponent(subjVal) +
-        "&body=" +
-        encodeURIComponent(bodyText);
-
-      window.location.href = mailtoUrl;
-    });
-
-    formCard.appendChild(form);
-    grid.appendChild(formCard);
+    grid.appendChild(githubCard);
 
     return grid;
-  }
-
-  function buildFooterNav(sectionId) {
-    const idx = Content.SECTION_ORDER.indexOf(sectionId);
-    const nav = el("nav", "section-footer-nav");
-    nav.setAttribute("aria-label", I18n.t(state.lang, "ui.tilesRegionLabel"));
-
-    const prevId = idx > 0 ? Content.SECTION_ORDER[idx - 1] : null;
-    const nextId = idx < Content.SECTION_ORDER.length - 1 ? Content.SECTION_ORDER[idx + 1] : null;
-
-    if (prevId) {
-      const prevData = getSectionData(prevId);
-      const prevBtn = el(
-        "button",
-        "btn-secondary",
-        "← " + I18n.t(state.lang, "ui.previousSection") + ": " + prevData.title
-      );
-      prevBtn.type = "button";
-      prevBtn.addEventListener("click", function () {
-        navigateTo(prevId, prevBtn);
-      });
-      nav.appendChild(prevBtn);
-    } else {
-      nav.appendChild(el("span"));
-    }
-
-    if (nextId) {
-      const nextData = getSectionData(nextId);
-      const nextBtn = el(
-        "button",
-        "btn-secondary",
-        I18n.t(state.lang, "ui.nextSection") + ": " + nextData.title + " →"
-      );
-      nextBtn.type = "button";
-      nextBtn.addEventListener("click", function () {
-        navigateTo(nextId, nextBtn);
-      });
-      nav.appendChild(nextBtn);
-    }
-
-    return nav;
   }
 
   function renderSection(sectionId) {
@@ -375,14 +496,9 @@
 
     els.sectionShell.textContent = "";
 
-    const hero = el("header", "section-hero");
-    hero.appendChild(el("span", "section-hero__kicker", sectionData.kicker));
-    const heading = el("h1", "section-hero__title", sectionData.title);
-    heading.tabIndex = -1;
-    hero.appendChild(heading);
-    hero.appendChild(el("p", "section-hero__lead", sectionData.lead));
-
-    els.sectionShell.appendChild(hero);
+    if (els.headerSectionTitle) {
+      els.headerSectionTitle.textContent = sectionData.title;
+    }
 
     if (sectionId === "contact") {
       els.sectionShell.appendChild(buildContactSection(sectionData));
@@ -390,8 +506,7 @@
       els.sectionShell.appendChild(buildCardsSection(sectionData));
     }
 
-    els.sectionShell.appendChild(buildFooterNav(sectionId));
-    return heading;
+    return els.headerSectionTitle;
   }
 
   function updateTopBarForView(viewId) {
@@ -400,6 +515,17 @@
     els.avatarTrigger.setAttribute("aria-hidden", isHome ? "false" : "true");
     els.backHomeBtn.hidden = isHome;
     els.backHomeBtn.setAttribute("aria-hidden", isHome ? "true" : "false");
+
+    if (els.headerSectionTitle) {
+      els.headerSectionTitle.hidden = isHome;
+      els.headerSectionTitle.setAttribute("aria-hidden", isHome ? "true" : "false");
+      if (isHome) {
+        els.headerSectionTitle.textContent = "";
+      } else {
+        const sec = getSectionData(viewId);
+        els.headerSectionTitle.textContent = sec ? sec.title : "";
+      }
+    }
   }
 
   function triggerSlideAnimation(targetEl, direction, cascadeTiles) {
@@ -431,6 +557,7 @@
     if (validTarget === "home") {
       els.sectionView.hidden = true;
       els.startView.hidden = false;
+      syncLiveTileHeights();
       triggerSlideAnimation(
         els.startView,
         previousView !== "home" ? "left" : null,
@@ -488,6 +615,11 @@
     I18n.saveLang(nextLang);
     applyStaticTranslations();
 
+    liveTileControllers.forEach(function (ctrl) {
+      populateLiveTileSlides(ctrl);
+    });
+    syncLiveTileHeights();
+
     if (state.activeView !== "home") {
       renderSection(state.activeView);
     }
@@ -495,22 +627,16 @@
     announce(I18n.t(state.lang, "ui.languageChanged"));
   }
 
-  function cycleLanguage() {
-    const order = I18n.SUPPORTED_LANGS;
-    const nextIdx = (order.indexOf(state.lang) + 1) % order.length;
-    setLanguage(order[nextIdx]);
-  }
-
   function bindEvents() {
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.addEventListener("click", toggleTheme);
+    }
+
     els.langButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         setLanguage(btn.getAttribute("data-lang"));
       });
     });
-
-    if (els.cycleLangTile) {
-      els.cycleLangTile.addEventListener("click", cycleLanguage);
-    }
 
     els.tileTriggers.forEach(function (trigger) {
       trigger.addEventListener("click", function () {
@@ -544,7 +670,9 @@
   }
 
   function init() {
+    applyTheme(state.theme);
     applyStaticTranslations();
+    initLiveTiles();
     bindEvents();
 
     const initialSection = parseHashSection();

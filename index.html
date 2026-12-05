@@ -26,9 +26,9 @@
           aria-label="Open About Me section"
         >
           <span class="avatar-badge" aria-hidden="true">
-            <svg viewBox="0 0 56 56" width="52" height="52" focusable="false">
-              <rect x="0" y="0" width="56" height="56" rx="28" fill="#6e32c9" />
-              <rect x="3" y="3" width="50" height="50" rx="25" fill="#131820" />
+            <svg viewBox="0 0 56 56" width="44" height="44" focusable="false">
+              <rect x="0" y="0" width="56" height="56" rx="2" fill="#6e32c9" />
+              <rect x="3" y="3" width="50" height="50" rx="2" fill="#131820" />
               <path d="M15 17h12v4.5h-7v4.5h6v4.5h-6V39h-5V17zm16 0h5v9h6v-9h5v22h-5v-8.5h-6V39h-5V17z" fill="#ffffff" />
             </svg>
           </span>
@@ -49,12 +49,33 @@
         </button>
       </div>
 
-      <nav class="lang-switcher" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" lang="kk">KZ</button>
-        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
-      </nav>
+      <h1 id="header-section-title" class="header-section-title" tabindex="-1" hidden aria-hidden="true"></h1>
+
+      <div class="floating-controls__right">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-btn"
+          aria-pressed="false"
+          aria-label="Switch to light theme"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="theme-btn__label" data-i18n="ui.themeLight">Light</span>
+        </button>
+
+        <nav class="lang-switcher" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -65,6 +86,7 @@
       class="start-view"
       aria-label="Portfolio Start Screen"
     >
+      <h1 class="sr-only" data-i18n="meta.siteTitle">Fedor Hill — Personal Portfolio</h1>
       <div class="start-layout">
         <div
           id="metro-canvas"
@@ -86,35 +108,40 @@
                 class="metro-tile metro-tile--purple col1-hero"
                 data-section="about"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.about.kicker">STUDENT PROFILE</span>
                   <span class="tile-badge" data-i18n="tiles.about.badge">3RD COURSE</span>
-                </div>
-                <div class="tile-hero-row">
+                </span>
+                <span class="tile-hero-row">
                   <span class="tile-monogram" aria-hidden="true">CS</span>
-                  <div class="tile-hero-copy">
-                    <h1 class="tile-title tile-title--lg" data-i18n="tiles.about.title">3rd-Year CS&amp;S Student</h1>
-                    <p class="tile-summary" data-i18n="tiles.about.summary">Computer Systems and Software • KBTU</p>
-                  </div>
-                </div>
-                <div class="tile-bottom">
+                  <span class="tile-hero-copy">
+                    <span class="tile-title tile-title--lg" data-i18n="tiles.about.title">3rd-Year CS&amp;S Student</span>
+                    <span class="tile-summary" data-i18n="tiles.about.summary">Computer Systems and Software • KBTU</span>
+                  </span>
+                </span>
+                <span class="tile-bottom">
                   <span class="tile-cta" data-i18n="tiles.about.cta">About Me →</span>
                   <span class="tile-meta" data-i18n="tiles.about.meta">LINUX</span>
-                </div>
+                </span>
               </button>
 
-              <!-- Wide Slate: Next Goal / Future Plans -->
+              <!-- Wide Magenta: Next Goal / Future Plans (Live Tile) -->
               <button
                 type="button"
-                class="metro-tile metro-tile--slate col1-mid"
+                class="metro-tile metro-tile--magenta metro-tile--live col1-mid"
                 data-section="plans"
+                data-live-tile="nextGoal"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.nextGoal.kicker">NEXT GOAL</span>
-                  <span class="tile-dots" aria-hidden="true">••••</span>
-                </div>
-                <h2 class="tile-title" data-i18n="tiles.nextGoal.title">Internship Ready</h2>
-                <p class="tile-summary" data-i18n="tiles.nextGoal.summary">Seeking System Administration, DevOps, or Linux engineering internships.</p>
+                  <span class="tile-live-indicators" aria-hidden="true"></span>
+                </span>
+                <span class="tile-live-viewport">
+                  <span class="tile-live-slide is-active">
+                    <span class="tile-title" data-i18n="tiles.nextGoal.title">Internship Ready</span>
+                    <span class="tile-summary" data-i18n="tiles.nextGoal.summary">Seeking System Administration, DevOps, or Linux engineering internships.</span>
+                  </span>
+                </span>
               </button>
 
               <!-- Tall Left Teal: Education (KBTU & School) -->
@@ -123,17 +150,17 @@
                 class="metro-tile metro-tile--teal col1-edu"
                 data-section="education"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.education.kicker">KBTU • BACHELOR</span>
                   <span class="tile-badge" data-i18n="tiles.education.badge">3RD YEAR</span>
-                </div>
-                <div class="tile-body-stack">
-                  <h2 class="tile-title tile-title--xl" data-i18n="tiles.education.title">CS &amp; S</h2>
-                  <p class="tile-summary" data-i18n="tiles.education.summary">Computer Systems &amp; Software • High School</p>
-                </div>
-                <div class="tile-bottom">
+                </span>
+                <span class="tile-body-stack">
+                  <span class="tile-title tile-title--xl" data-i18n="tiles.education.title">CS &amp; S</span>
+                  <span class="tile-summary" data-i18n="tiles.education.summary">Computer Systems &amp; Software • High School</span>
+                </span>
+                <span class="tile-bottom">
                   <span class="tile-cta" data-i18n="tiles.education.cta">Education →</span>
-                </div>
+                </span>
               </button>
 
               <!-- Right Top Blue: Completed Subjects -->
@@ -142,28 +169,28 @@
                 class="metro-tile metro-tile--cobalt col1-subjects"
                 data-section="subjects"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.subjects.kicker">SUBJECTS</span>
                   <svg class="tile-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" />
                     <path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" />
                   </svg>
-                </div>
-                <h2 class="tile-title tile-title--sm" data-i18n="tiles.subjects.title">Completed Subjects</h2>
-                <p class="tile-summary tile-summary--sm" data-i18n="tiles.subjects.summary">Web Dev, Physics 1, Calculus</p>
+                </span>
+                <span class="tile-title tile-title--sm" data-i18n="tiles.subjects.title">Completed Subjects</span>
+                <span class="tile-summary tile-summary--sm" data-i18n="tiles.subjects.summary">Web Dev, Physics 1, Calculus</span>
               </button>
 
-              <!-- Right Bottom Slate: Future Plans -->
+              <!-- Right Bottom Indigo: Future Plans -->
               <button
                 type="button"
-                class="metro-tile metro-tile--dark col1-plans"
+                class="metro-tile metro-tile--indigo col1-plans"
                 data-section="plans"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.plans.kicker">FUTURE PLANS</span>
                   <span class="tile-arrow" aria-hidden="true">→</span>
-                </div>
-                <p class="tile-summary tile-summary--bright" data-i18n="tiles.plans.summary">Specialty job &amp; electronics repair</p>
+                </span>
+                <span class="tile-summary tile-summary--bright" data-i18n="tiles.plans.summary">Specialty job &amp; electronics repair</span>
               </button>
             </div>
           </div>
@@ -176,67 +203,64 @@
             </div>
 
             <div class="metro-col__grid metro-col__grid--2">
-              <!-- Wide Teal: Featured Project -->
+              <!-- Wide WinBlue: Featured Project (Live Tile) -->
               <button
                 type="button"
-                class="metro-tile metro-tile--teal col2-project"
+                class="metro-tile metro-tile--winblue metro-tile--live col2-project"
                 data-section="projects"
+                data-live-tile="projects"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.projects.kicker">FEATURED PROJECT</span>
-                  <span class="tile-dots" aria-hidden="true">•••</span>
-                </div>
-                <div class="tile-body-stack">
-                  <h2 class="tile-title tile-title--lg" data-i18n="tiles.projects.title">Wayland DE (GTK4)</h2>
-                  <p class="tile-summary" data-i18n="tiles.projects.summary">Personal Wayland desktop components built with GTK4 on GNU/Linux.</p>
-                </div>
-                <ul class="tile-tags" aria-hidden="true">
-                  <li>GTK4</li>
-                  <li>Wayland</li>
-                  <li>GNU/Linux</li>
-                </ul>
+                  <span class="tile-live-indicators" aria-hidden="true"></span>
+                </span>
+                <span class="tile-live-viewport">
+                  <span class="tile-live-slide is-active">
+                    <span class="tile-body-stack">
+                      <span class="tile-title tile-title--lg" data-i18n="tiles.projects.title">Wayland DE (GTK4)</span>
+                      <span class="tile-summary" data-i18n="tiles.projects.summary">Personal Wayland desktop components built with GTK4 on GNU/Linux.</span>
+                    </span>
+                    <span class="tile-tags" aria-hidden="true">
+                      <span class="tile-tag">GTK4</span>
+                      <span class="tile-tag">Wayland</span>
+                      <span class="tile-tag">GNU/Linux</span>
+                    </span>
+                  </span>
+                </span>
               </button>
 
-              <!-- Wide Dark Slate: Achievements / Certificates -->
+              <!-- Wide Crimson: Achievements / Certificates (Live Tile) -->
               <button
                 type="button"
-                class="metro-tile metro-tile--dark col2-certs"
+                class="metro-tile metro-tile--crimson metro-tile--live col2-certs"
                 data-section="achievements"
+                data-live-tile="achievements"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.achievements.kicker">CERTIFICATES</span>
-                  <span class="tile-dots" aria-hidden="true">•••</span>
-                </div>
-                <div class="tile-body-stack">
-                  <h2 class="tile-title tile-title--lg" data-i18n="tiles.achievements.title">Samsung IC &amp; Huawei</h2>
-                  <p class="tile-summary" data-i18n="tiles.achievements.summary">Coding &amp; Programming, OpenEuler, Cloud Tech &amp; Red Hat SysAdmin.</p>
-                </div>
+                  <span class="tile-live-indicators" aria-hidden="true"></span>
+                </span>
+                <span class="tile-live-viewport">
+                  <span class="tile-live-slide is-active">
+                    <span class="tile-body-stack">
+                      <span class="tile-title tile-title--lg" data-i18n="tiles.achievements.title">Samsung IC &amp; Huawei</span>
+                      <span class="tile-summary" data-i18n="tiles.achievements.summary">Coding &amp; Programming, OpenEuler, Cloud Tech &amp; Red Hat SysAdmin.</span>
+                    </span>
+                  </span>
+                </span>
               </button>
 
-              <!-- Bottom Left Teal: Core Interests -->
+              <!-- Bottom Full Width Emerald: Core Interests -->
               <button
                 type="button"
-                class="metro-tile metro-tile--teal col2-interests"
+                class="metro-tile metro-tile--emerald col2-interests"
                 data-section="about"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.interests.kicker">INTERESTS</span>
                   <span class="tile-badge" data-i18n="tiles.interests.badge">LINUX</span>
-                </div>
-                <p class="tile-summary tile-summary--mono" data-i18n="tiles.interests.summary">SysAdmin • DevOps • GNU/Linux</p>
-              </button>
-
-              <!-- Bottom Right Red: 4 Languages Switcher Tile -->
-              <button
-                type="button"
-                id="cycle-lang-tile"
-                class="metro-tile metro-tile--red col2-langs"
-              >
-                <div class="tile-top">
-                  <span class="tile-kicker" data-i18n="tiles.langs.kicker">4 LANGUAGES</span>
-                  <span class="tile-badge">UTF-8</span>
-                </div>
-                <p class="tile-summary tile-summary--bright">EN • RU • KK • ES</p>
+                </span>
+                <span class="tile-summary tile-summary--mono" data-i18n="tiles.interests.summary">SysAdmin • DevOps • GNU/Linux</span>
               </button>
             </div>
           </div>
@@ -249,39 +273,44 @@
             </div>
 
             <div class="metro-col__grid metro-col__grid--3">
-              <!-- Wide Purple: Creative Craft / Papercraft -->
+              <!-- Wide Plum: Creative Craft / Papercraft (Live Tile) -->
               <button
                 type="button"
-                class="metro-tile metro-tile--purple col3-craft"
+                class="metro-tile metro-tile--plum metro-tile--live col3-craft"
                 data-section="activities"
+                data-live-tile="craft"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.craft.kicker">CREATIVE CRAFT</span>
-                  <span class="tile-dots" aria-hidden="true">•••</span>
-                </div>
-                <div class="tile-body-stack">
-                  <h2 class="tile-title tile-title--lg" data-i18n="tiles.craft.title">Anime Papercrafts</h2>
-                  <p class="tile-summary" data-i18n="tiles.craft.summary">Precision paper modeling of anime figures as a hands-on hobby.</p>
-                </div>
+                  <span class="tile-live-indicators" aria-hidden="true"></span>
+                </span>
+                <span class="tile-live-viewport">
+                  <span class="tile-live-slide is-active">
+                    <span class="tile-body-stack">
+                      <span class="tile-title tile-title--lg" data-i18n="tiles.craft.title">Anime Papercrafts</span>
+                      <span class="tile-summary" data-i18n="tiles.craft.summary">Precision paper modeling of anime figures as a hands-on hobby.</span>
+                    </span>
+                  </span>
+                </span>
               </button>
 
-              <!-- Tall Left Green: Safe Contact & Privacy -->
+              <!-- Tall Left Green: Contact Me -->
               <button
                 type="button"
                 class="metro-tile metro-tile--green col3-contact"
                 data-section="contact"
               >
-                <div class="tile-top">
-                  <span class="tile-kicker" data-i18n="tiles.contact.kicker">SAFE CONTACT</span>
+                <span class="tile-top">
+                  <span class="tile-kicker" data-i18n="tiles.contact.kicker">CONTACT ME</span>
                   <span class="tile-badge" data-i18n="tiles.contact.badge">HR &amp; EDU</span>
-                </div>
+                </span>
                 <svg class="tile-mail-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
                   <rect x="2" y="4" width="20" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
                   <path d="M2 6l10 7 10-7" fill="none" stroke="currentColor" stroke-width="1.8" />
                 </svg>
-                <div class="tile-bottom">
-                  <span class="tile-cta" data-i18n="tiles.contact.cta">Message &amp; Privacy →</span>
-                </div>
+                <span class="tile-bottom">
+                  <span class="tile-cta" data-i18n="tiles.contact.cta">Email &amp; GitHub →</span>
+                </span>
               </button>
 
               <!-- Right Top Orange: Extracurriculars -->
@@ -290,16 +319,16 @@
                 class="metro-tile metro-tile--orange col3-extra"
                 data-section="activities"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.activities.kicker">EXTRACURRICULAR</span>
                   <span class="tile-badge">GTK4</span>
-                </div>
-                <p class="tile-summary tile-summary--bright" data-i18n="tiles.activities.summary">Wayland DE, manga &amp; papercraft</p>
+                </span>
+                <span class="tile-summary tile-summary--bright" data-i18n="tiles.activities.summary">Wayland DE, manga &amp; papercraft</span>
               </button>
 
               <!-- Right Bottom Left: Safe External GitHub Profile -->
               <a
-                class="metro-tile metro-tile--slate metro-tile--link col3-gh"
+                class="metro-tile metro-tile--steelblue metro-tile--link col3-gh"
                 href="https://github.com/Fedor-Hill"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -323,17 +352,17 @@
                 <span class="tile-small-label" data-i18n="tiles.repo.label">Source</span>
               </a>
 
-              <!-- Bottom Wide Dark Slate: Career Plan -->
+              <!-- Bottom Wide Cyan: Career Plan -->
               <button
                 type="button"
-                class="metro-tile metro-tile--dark col3-career"
+                class="metro-tile metro-tile--cyan col3-career"
                 data-section="plans"
               >
-                <div class="tile-top">
+                <span class="tile-top">
                   <span class="tile-kicker" data-i18n="tiles.career.kicker">CAREER PLAN</span>
                   <span class="tile-dots" aria-hidden="true">•••</span>
-                </div>
-                <p class="tile-summary tile-summary--bright" data-i18n="tiles.career.summary">Work in CS &amp; Software specialty and learn electronics repair</p>
+                </span>
+                <span class="tile-summary tile-summary--bright" data-i18n="tiles.career.summary">Work in CS &amp; Software specialty and learn electronics repair</span>
               </button>
             </div>
           </div>

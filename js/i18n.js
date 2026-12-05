@@ -20,14 +20,18 @@
         langSwitcherLabel: "Language switcher",
         previousSection: "Previous",
         nextSection: "Next",
-        copyEmail: "Copy Email",
+        copyEmail: "Copy to clipboard",
         copiedEmail: "Email copied to clipboard: fedor.hill69@gmail.com",
         copyFailed: "Please copy manually: fedor.hill69@gmail.com",
         directEmailBtn: "Open Email App",
         externalLink: "Opens in new tab",
         languageChanged: "Language switched to English",
         startRegionLabel: "Portfolio Start Screen",
-        tilesRegionLabel: "Portfolio sections"
+        tilesRegionLabel: "Portfolio sections",
+        themeLight: "Light",
+        themeDark: "Dark",
+        switchToLight: "Switch to light theme",
+        switchToDark: "Switch to dark theme"
       },
       cols: {
         col1: "PROFILE & FOCUS",
@@ -79,18 +83,15 @@
           badge: "LINUX",
           summary: "SysAdmin • DevOps • GNU/Linux"
         },
-        langs: {
-          kicker: "4 LANGUAGES"
-        },
         craft: {
           kicker: "CREATIVE CRAFT",
           title: "Anime Papercrafts",
           summary: "Precision paper modeling of anime figures as a hands-on hobby."
         },
         contact: {
-          kicker: "SAFE CONTACT",
+          kicker: "CONTACT ME",
           badge: "HR & EDU",
-          cta: "Message & Privacy →"
+          cta: "Email & GitHub →"
         },
         activities: {
           kicker: "EXTRACURRICULAR",
@@ -103,6 +104,71 @@
           kicker: "CAREER PLAN",
           summary: "Work in CS & Software specialty and learn electronics repair"
         }
+      },
+      liveTiles: {
+        nextGoal: [
+          {
+            title: "Internship Ready",
+            summary: "Seeking System Administration, DevOps, or Linux engineering internships."
+          },
+          {
+            title: "Work in CS & Software",
+            summary: "Grow into a specialty role supporting Linux infrastructure and automation."
+          },
+          {
+            title: "Electronics Repair",
+            summary: "Build hands-on hardware diagnostics and device repair skills."
+          }
+        ],
+        projects: [
+          {
+            title: "Wayland DE (GTK4)",
+            summary: "Personal Wayland desktop components built with GTK4 on GNU/Linux.",
+            tags: ["GTK4", "Wayland", "GNU/Linux"]
+          },
+          {
+            title: "Metro Portfolio Site",
+            summary: "4-language static portfolio with Windows 8.1 live tiles & zero dependencies.",
+            tags: ["HTML5", "CSS3", "Vanilla JS"]
+          },
+          {
+            title: "Linux & Cloud Labs",
+            summary: "Command-line, service admin, OpenEuler & Red Hat SysAdmin practice.",
+            tags: ["SysAdmin", "OpenEuler", "Red Hat"]
+          }
+        ],
+        achievements: [
+          {
+            title: "Samsung Innovation Campus",
+            summary: "Coding & Programming — structured programming logic and problem solving."
+          },
+          {
+            title: "Huawei — OpenEuler",
+            summary: "Enterprise Linux concepts, package/service management & OS workflows."
+          },
+          {
+            title: "Huawei — Cloud Technology",
+            summary: "Core cloud architecture, virtualization & infrastructure services."
+          },
+          {
+            title: "Huawei — Red Hat SysAdmin",
+            summary: "Users, permissions, storage, networking basics & service maintenance."
+          }
+        ],
+        craft: [
+          {
+            title: "Anime Papercrafts",
+            summary: "Precision 3D paper modeling of anime figures as a hands-on hobby."
+          },
+          {
+            title: "Custom Wayland DE",
+            summary: "Exploring desktop shell design, panels & ergonomics via GTK4."
+          },
+          {
+            title: "Manga & Tech Feeds",
+            summary: "Reading manga and following GNU/Linux & open-source discussions."
+          }
+        ]
       },
       form: {
         title: "Compose Safe Email Inquiry",
@@ -137,14 +203,18 @@
         langSwitcherLabel: "Выбор языка",
         previousSection: "Назад",
         nextSection: "Далее",
-        copyEmail: "Скопировать email",
+        copyEmail: "Скопировать в буфер",
         copiedEmail: "Email скопирован: fedor.hill69@gmail.com",
         copyFailed: "Скопируйте адрес вручную: fedor.hill69@gmail.com",
         directEmailBtn: "Написать на почту",
         externalLink: "Откроется в новой вкладке",
         languageChanged: "Язык переключён на русский",
         startRegionLabel: "Стартовый экран портфолио",
-        tilesRegionLabel: "Разделы портфолио"
+        tilesRegionLabel: "Разделы портфолио",
+        themeLight: "Светлая",
+        themeDark: "Тёмная",
+        switchToLight: "Переключить на светлую тему",
+        switchToDark: "Переключить на тёмную тему"
       },
       cols: {
         col1: "ПРОФИЛЬ И ФОКУС",
@@ -196,18 +266,15 @@
           badge: "LINUX",
           summary: "SysAdmin • DevOps • GNU/Linux"
         },
-        langs: {
-          kicker: "4 ЯЗЫКА"
-        },
         craft: {
           kicker: "ТВОРЧЕСТВО",
           title: "Паперкрафт аниме",
           summary: "Сборка детализированных бумажных аниме-фигурок в свободное время."
         },
         contact: {
-          kicker: "БЕЗОПАСНАЯ СВЯЗЬ",
+          kicker: "СВЯЗАТЬСЯ",
           badge: "HR И ВУЗ",
-          cta: "Написать и приватность →"
+          cta: "Почта и GitHub →"
         },
         activities: {
           kicker: "ВНЕ УЧЁБЫ",
@@ -220,6 +287,71 @@
           kicker: "КАРЬЕРНЫЙ ПЛАН",
           summary: "Работа по специальности ВТиПО и изучение ремонта электроники"
         }
+      },
+      liveTiles: {
+        nextGoal: [
+          {
+            title: "Готов к стажировке",
+            summary: "Ищу стажировку в системном администрировании, DevOps или Linux."
+          },
+          {
+            title: "Работа по специальности",
+            summary: "Развитие в роли инженера ВТиПО: Linux-инфраструктура и автоматизация."
+          },
+          {
+            title: "Ремонт электроники",
+            summary: "Освоение диагностики и практического ремонта электронных устройств."
+          }
+        ],
+        projects: [
+          {
+            title: "Wayland DE (GTK4)",
+            summary: "Собственное окружение рабочего стола Wayland на GTK4 в GNU/Linux.",
+            tags: ["GTK4", "Wayland", "GNU/Linux"]
+          },
+          {
+            title: "Metro-портфолио",
+            summary: "Мультиязычный статический сайт с живыми плитками Windows 8.1 без зависимостей.",
+            tags: ["HTML5", "CSS3", "Vanilla JS"]
+          },
+          {
+            title: "Практика Linux и Cloud",
+            summary: "Администрирование сервисов, OpenEuler и концепции Red Hat SysAdmin.",
+            tags: ["SysAdmin", "OpenEuler", "Red Hat"]
+          }
+        ],
+        achievements: [
+          {
+            title: "Samsung Innovation Campus",
+            summary: "Coding & Programming — алгоритмическое мышление и разработка."
+          },
+          {
+            title: "Huawei — OpenEuler",
+            summary: "Корпоративный Linux, управление пакетами, сервисами и процессами ОС."
+          },
+          {
+            title: "Huawei — Cloud Technology",
+            summary: "Основы облачной архитектуры, виртуализация и инфраструктурные сервисы."
+          },
+          {
+            title: "Huawei — Red Hat SysAdmin",
+            summary: "Пользователи, права, диски, основы сетей и поддержка сервисов."
+          }
+        ],
+        craft: [
+          {
+            title: "Паперкрафт аниме",
+            summary: "Сборка детализированных бумажных аниме-фигурок в свободное время."
+          },
+          {
+            title: "Свой Wayland DE",
+            summary: "Эксперименты с дизайном панелей, окон и эргономикой на GTK4."
+          },
+          {
+            title: "Манга и тех-новости",
+            summary: "Чтение манги и отслеживание новостей GNU/Linux и open-source."
+          }
+        ]
       },
       form: {
         title: "Подготовить письмо",
@@ -254,14 +386,18 @@
         langSwitcherLabel: "Тілді таңдау",
         previousSection: "Алдыңғы",
         nextSection: "Келесі",
-        copyEmail: "Email көшіру",
+        copyEmail: "Буферге көшіру",
         copiedEmail: "Email буферге көшірілді: fedor.hill69@gmail.com",
         copyFailed: "Қолмен көшіріңіз: fedor.hill69@gmail.com",
         directEmailBtn: "Пошта арқылы жазу",
         externalLink: "Жаңа қойындыда ашылады",
         languageChanged: "Тіл қазақ тіліне ауыстырылды",
         startRegionLabel: "Портфолионың бастапқы экраны",
-        tilesRegionLabel: "Портфолио бөлімдері"
+        tilesRegionLabel: "Портфолио бөлімдері",
+        themeLight: "Ашық",
+        themeDark: "Қараңғы",
+        switchToLight: "Ашық тақырыпқа ауысу",
+        switchToDark: "Қараңғы тақырыпқа ауысу"
       },
       cols: {
         col1: "ПРОФИЛЬ ЖӘНЕ БАҒЫТ",
@@ -313,18 +449,15 @@
           badge: "LINUX",
           summary: "SysAdmin • DevOps • GNU/Linux"
         },
-        langs: {
-          kicker: "4 ТІЛ"
-        },
         craft: {
           kicker: "ҚОЛӨНЕР",
           title: "Аниме паперкрафт",
           summary: "Бос уақытта қағаздан аниме мүсіндерін дәлдікпен құрастыру."
         },
         contact: {
-          kicker: "ҚАУІПСІЗ БАЙЛАНЫС",
+          kicker: "БАЙЛАНЫС",
           badge: "HR / ОҚУ",
-          cta: "Хабарлама және құпиялылық →"
+          cta: "Пошта және GitHub →"
         },
         activities: {
           kicker: "САБАҚТАН ТЫС",
@@ -337,6 +470,71 @@
           kicker: "МАНСАП ЖОСПАРЫ",
           summary: "ВТиПО мамандығы бойынша жұмыс және электрониканы жөндеуді үйрену"
         }
+      },
+      liveTiles: {
+        nextGoal: [
+          {
+            title: "Тағылымдамаға дайын",
+            summary: "Жүйелік әкімшілендіру, DevOps немесе Linux бағытында тағылымдама іздеймін."
+          },
+          {
+            title: "Мамандық бойынша жұмыс",
+            summary: "ВТиПО саласында Linux инфрақұрылымы мен автоматтандыруда даму."
+          },
+          {
+            title: "Электроника жөндеу",
+            summary: "Құрылғыларды диагностикалау және жөндеу дағдыларын меңгеру."
+          }
+        ],
+        projects: [
+          {
+            title: "Wayland DE (GTK4)",
+            summary: "GNU/Linux ортасында GTK4 арқылы жасалған жеке Wayland жұмыс үстелі.",
+            tags: ["GTK4", "Wayland", "GNU/Linux"]
+          },
+          {
+            title: "Metro портфолио",
+            summary: "Windows 8.1 тірі тақтайшалары бар 4 тілді статикалық веб-сайт.",
+            tags: ["HTML5", "CSS3", "Vanilla JS"]
+          },
+          {
+            title: "Linux және Cloud тәжірибесі",
+            summary: "Сервистерді басқару, OpenEuler және Red Hat SysAdmin негіздері.",
+            tags: ["SysAdmin", "OpenEuler", "Red Hat"]
+          }
+        ],
+        achievements: [
+          {
+            title: "Samsung Innovation Campus",
+            summary: "Coding & Programming — алгоритмдік ойлау және бағдарламалау."
+          },
+          {
+            title: "Huawei — OpenEuler",
+            summary: "Корпоративтік Linux, пакеттер мен қызметтерді басқару негіздері."
+          },
+          {
+            title: "Huawei — Cloud Technology",
+            summary: "Бұлттық архитектура, виртуализация және инфрақұрылым негіздері."
+          },
+          {
+            title: "Huawei — Red Hat SysAdmin",
+            summary: "Пайдаланушылар, құқықтар, дискілер және желіні баптау."
+          }
+        ],
+        craft: [
+          {
+            title: "Аниме паперкрафт",
+            summary: "Бос уақытта қағаздан аниме мүсіндерін дәлдікпен құрастыру."
+          },
+          {
+            title: "Жеке Wayland DE",
+            summary: "GTK4 көмегімен панельдер мен терезе эргономикасын зерттеу."
+          },
+          {
+            title: "Манга және тех-жаңалықтар",
+            summary: "Манга оқу және GNU/Linux пен open-source талқылауларын бақылау."
+          }
+        ]
       },
       form: {
         title: "Қауіпсіз хат дайындау",
@@ -371,14 +569,18 @@
         langSwitcherLabel: "Selector de idioma",
         previousSection: "Anterior",
         nextSection: "Siguiente",
-        copyEmail: "Copiar correo",
+        copyEmail: "Copiar al portapapeles",
         copiedEmail: "Correo copiado al portapapeles: fedor.hill69@gmail.com",
         copyFailed: "Copia manualmente: fedor.hill69@gmail.com",
         directEmailBtn: "Abrir aplicación de correo",
         externalLink: "Se abre en una pestaña nueva",
         languageChanged: "Idioma cambiado a español",
         startRegionLabel: "Pantalla de inicio del portafolio",
-        tilesRegionLabel: "Secciones del portafolio"
+        tilesRegionLabel: "Secciones del portafolio",
+        themeLight: "Claro",
+        themeDark: "Oscuro",
+        switchToLight: "Cambiar a tema claro",
+        switchToDark: "Cambiar a tema oscuro"
       },
       cols: {
         col1: "PERFIL Y ENFOQUE",
@@ -430,18 +632,15 @@
           badge: "LINUX",
           summary: "SysAdmin • DevOps • GNU/Linux"
         },
-        langs: {
-          kicker: "4 IDIOMAS"
-        },
         craft: {
           kicker: "ARTESANÍA",
           title: "Papercraft de anime",
           summary: "Modelado de figuras de anime en papel como afición de precisión."
         },
         contact: {
-          kicker: "CONTACTO SEGURO",
+          kicker: "CONTACTO",
           badge: "RRHH / EDU",
-          cta: "Mensaje y privacidad →"
+          cta: "Email y GitHub →"
         },
         activities: {
           kicker: "EXTRACURRICULAR",
@@ -454,6 +653,71 @@
           kicker: "PLAN DE CARRERA",
           summary: "Trabajar en mi especialidad y aprender reparación electrónica"
         }
+      },
+      liveTiles: {
+        nextGoal: [
+          {
+            title: "Listo para prácticas",
+            summary: "Buscando prácticas en Administración de Sistemas, DevOps o Linux."
+          },
+          {
+            title: "Empleo en CS y Software",
+            summary: "Crecer en infraestructura Linux, automatización y sistemas fiables."
+          },
+          {
+            title: "Reparación electrónica",
+            summary: "Desarrollar diagnóstico y reparación práctica de hardware cotidiano."
+          }
+        ],
+        projects: [
+          {
+            title: "Wayland DE (GTK4)",
+            summary: "Componentes de escritorio Wayland propios con GTK4 en GNU/Linux.",
+            tags: ["GTK4", "Wayland", "GNU/Linux"]
+          },
+          {
+            title: "Portafolio Metro",
+            summary: "Sitio estático en 4 idiomas con live tiles de Windows 8.1 sin dependencias.",
+            tags: ["HTML5", "CSS3", "Vanilla JS"]
+          },
+          {
+            title: "Práctica Linux y Cloud",
+            summary: "Administración de servicios, OpenEuler y conceptos Red Hat SysAdmin.",
+            tags: ["SysAdmin", "OpenEuler", "Red Hat"]
+          }
+        ],
+        achievements: [
+          {
+            title: "Samsung Innovation Campus",
+            summary: "Coding & Programming — lógica de programación y resolución de problemas."
+          },
+          {
+            title: "Huawei — OpenEuler",
+            summary: "Linux empresarial, gestión de paquetes, servicios y flujos del sistema."
+          },
+          {
+            title: "Huawei — Cloud Technology",
+            summary: "Arquitectura cloud, virtualización y servicios de infraestructura."
+          },
+          {
+            title: "Huawei — Red Hat SysAdmin",
+            summary: "Usuarios, permisos, almacenamiento, redes básicas y servicios."
+          }
+        ],
+        craft: [
+          {
+            title: "Papercraft de anime",
+            summary: "Modelado de figuras de anime en papel como afición de precisión."
+          },
+          {
+            title: "Wayland DE propio",
+            summary: "Explorando diseño de paneles, ventanas y ergonomía con GTK4."
+          },
+          {
+            title: "Manga y comunidad tech",
+            summary: "Lectura de manga y seguimiento de noticias GNU/Linux y open-source."
+          }
+        ]
       },
       form: {
         title: "Redactar consulta por correo",

@@ -904,52 +904,64 @@
 
     contact: {
       en: {
-        kicker: "Safe Contact & Privacy",
-        title: "Contact & Privacy",
-        lead:
-          "Recruiters, instructors, and peers can reach me safely via email. No phone number, home address, or private records are published here.",
-        emailTitle: "Direct Email",
+        kicker: "Contact Me",
+        title: "Contact Me",
+        emailTitle: "Email",
         emailText:
-          "Use this dedicated email address for internship inquiries, academic questions, or technical collaboration:",
-        privacyTitle: "Privacy & Security Statement",
+          "Use this email address for internship inquiries, academic questions, or technical collaboration:",
+        privacyTitle: "Privacy Note",
         privacyText:
-          "Messages sent to fedor.hill69@gmail.com are used solely to respond to relevant inquiries and are not shared publicly on the website. This site stores only your selected UI language in localStorage and includes zero tracking scripts or personal identifiers."
+          "Messages sent to fedor.hill69@gmail.com are used solely to respond to relevant inquiries and are not shared publicly on the website.",
+        githubTitle: "GitHub Profile",
+        githubText:
+          "View my repositories, Linux desktop experiments, and portfolio source code on GitHub:",
+        githubLabel: "github.com/Fedor-Hill",
+        githubUrl: "https://github.com/Fedor-Hill"
       },
       ru: {
-        kicker: "Безопасная связь",
-        title: "Контакты и приватность",
-        lead:
-          "Рекрутеры, преподаватели и коллеги могут связаться со мной по электронной почте. Номер телефона, домашний адрес и личные документы не публикуются.",
+        kicker: "Связаться со мной",
+        title: "Связаться со мной",
         emailTitle: "Электронная почта",
         emailText:
           "Используйте этот адрес для вопросов о стажировках, учебных проектах или техническом сотрудничестве:",
-        privacyTitle: "Заявление о конфиденциальности",
+        privacyTitle: "Примечание о приватности",
         privacyText:
-          "Сообщения, отправленные на fedor.hill69@gmail.com, используются исключительно для ответа на профильные обращения и не публикуются на сайте. В localStorage сохраняется только выбранный язык интерфейса; сторонней аналитики и лишних личных данных нет."
+          "Сообщения, отправленные на fedor.hill69@gmail.com, используются исключительно для ответа на обращения и не публикуются на сайте.",
+        githubTitle: "Профиль GitHub",
+        githubText:
+          "Мои репозитории, эксперименты с рабочим столом Linux и исходный код портфолио на GitHub:",
+        githubLabel: "github.com/Fedor-Hill",
+        githubUrl: "https://github.com/Fedor-Hill"
       },
       kk: {
-        kicker: "Қауіпсіз байланыс",
-        title: "Байланыс және құпиялылық",
-        lead:
-          "HR мамандары, оқытушылар және әріптестер маған электрондық пошта арқылы хабарласа алады. Телефон нөмірі, мекенжай немесе жеке құжаттар жарияланбайды.",
-        emailTitle: "Тікелей электрондық пошта",
+        kicker: "Менімен байланысу",
+        title: "Менімен байланысу",
+        emailTitle: "Электрондық пошта",
         emailText:
           "Тағылымдама, оқу сұрақтары немесе техникалық ынтымақтастық бойынша осы адреске жаза аласыз:",
-        privacyTitle: "Құпиялылық туралы мәлімдеме",
+        privacyTitle: "Құпиялылық туралы ескертпе",
         privacyText:
-          "fedor.hill69@gmail.com адресіне жіберілген хабарламалар тек тиісті сұрауларға жауап беру үшін қолданылады және сайтта жарияланбайды. Браузердегі localStorage ішінде тек таңдалған интерфейс тілі сақталады."
+          "fedor.hill69@gmail.com адресіне жіберілген хабарламалар тек сұрауларға жауап беру үшін қолданылады және сайтта жарияланбайды.",
+        githubTitle: "GitHub профилі",
+        githubText:
+          "Менің репозиторийлерім, Linux жұмыс үстелі тәжірибелерім және портфолио коды GitHub-та:",
+        githubLabel: "github.com/Fedor-Hill",
+        githubUrl: "https://github.com/Fedor-Hill"
       },
       es: {
-        kicker: "Contacto seguro",
-        title: "Contacto y privacidad",
-        lead:
-          "Reclutadores, docentes y compañeros pueden contactarme de forma segura por correo electrónico. No se publican teléfono, dirección ni datos privados.",
-        emailTitle: "Correo directo",
+        kicker: "Contáctame",
+        title: "Contáctame",
+        emailTitle: "Correo electrónico",
         emailText:
           "Usa esta dirección de correo para consultas sobre prácticas, temas académicos o colaboración técnica:",
-        privacyTitle: "Declaración de privacidad",
+        privacyTitle: "Nota de privacidad",
         privacyText:
-          "Los mensajes enviados a fedor.hill69@gmail.com se utilizan únicamente para responder consultas relevantes y no se publican en el sitio web. Este sitio solo guarda en localStorage el idioma de interfaz seleccionado y no utiliza rastreadores."
+          "Los mensajes enviados a fedor.hill69@gmail.com se utilizan únicamente para responder consultas relevantes y no se publican en el sitio web.",
+        githubTitle: "Perfil de GitHub",
+        githubText:
+          "Explora mis repositorios, experimentos de escritorio Linux y el código fuente en GitHub:",
+        githubLabel: "github.com/Fedor-Hill",
+        githubUrl: "https://github.com/Fedor-Hill"
       }
     }
   };
