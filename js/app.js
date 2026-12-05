@@ -403,12 +403,18 @@
     els.backHomeBtn.setAttribute("aria-hidden", isHome ? "true" : "false");
   }
 
-  function triggerEnterAnimation(targetEl) {
+  function triggerSlideAnimation(targetEl, direction, cascadeTiles) {
     if (prefersReducedMotion()) return;
-    targetEl.classList.remove("is-animating");
-    // Trigger reflow once so the CSS fade-in replays cleanly on view switch
+    targetEl.classList.remove("slide-from-right", "slide-from-left", "is-tile-cascade");
     void targetEl.offsetWidth;
-    targetEl.classList.add("is-animating");
+    if (direction === "left") {
+      targetEl.classList.add("slide-from-left");
+    } else if (direction === "right") {
+      targetEl.classList.add("slide-from-right");
+    }
+    if (cascadeTiles) {
+      targetEl.classList.add("is-tile-cascade");
+    }
   }
 
   function showView(targetView, options) {
@@ -426,9 +432,11 @@
     if (validTarget === "home") {
       els.sectionView.hidden = true;
       els.startView.hidden = false;
-      if (previousView !== "home") {
-        triggerEnterAnimation(els.startView);
-      }
+      triggerSlideAnimation(
+        els.startView,
+        previousView !== "home" ? "left" : null,
+        true
+      );
       updateScrollRailState();
       if (previousView !== "home" && opts.focusTarget !== false) {
         const focusEl =
@@ -444,7 +452,19 @@
     window.scrollTo(0, 0);
     els.startView.hidden = true;
     els.sectionView.hidden = false;
-    triggerEnterAnimation(els.sectionView);
+
+    let direction = "right";
+    if (previousView !== "home") {
+      const prevIdx = Content.SECTION_ORDER.indexOf(previousView);
+      const nextIdx = Content.SECTION_ORDER.indexOf(validTarget);
+      if (prevIdx !== -1 && nextIdx !== -1 && nextIdx < prevIdx) {
+        direction = "left";
+      }
+    }
+
+    if (opts.animate !== false) {
+      triggerSlideAnimation(els.sectionView, direction, false);
+    }
     if (heading) {
       heading.focus({ preventScroll: true });
     }
@@ -570,7 +590,7 @@
       window.history.replaceState(null, "", "#home");
       showView("home", { focusTarget: false });
     } else {
-      showView(initialSection, { focusTarget: false });
+      showView(initialSection, { focusTarget: false, animate: false });
     }
   }
 
