@@ -60,7 +60,7 @@ body::before {
   inset: 0;
   z-index: 0;
   background-color: var(--bg-base);
-  background-image: url("../materials/wallpaper/wallpaper.jpg");
+  /* background-image: url("../materials/wallpaper/wallpaper.jpg"); */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
