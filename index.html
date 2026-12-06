@@ -66,10 +66,10 @@
         </button>
 
         <nav class="lang-switcher" aria-label="Language switcher">
-          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" lang="kk">KZ</button>
-          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" data-testid="lang-es" aria-pressed="false" lang="es">ES</button>
         </nav>
       </div>
     </div>
@@ -80,6 +80,7 @@
     <section
       id="start-view"
       class="start-view"
+      data-section="intro"
       aria-label="Portfolio Start Screen"
     >
       <h1 class="sr-only" data-i18n="meta.siteTitle">Fedor Hill — Personal Portfolio</h1>
@@ -269,11 +270,11 @@
             </div>
 
             <div class="metro-col__grid metro-col__grid--3">
-              <!-- Wide Plum: Creative Craft / Papercraft (Live Tile) -->
+              <!-- Wide Plum: Creative Craft / Handmade (Live Tile) -->
               <button
                 type="button"
                 class="metro-tile metro-tile--plum metro-tile--live col3-craft"
-                data-section="activities"
+                data-section="craft"
                 data-live-tile="craft"
               >
                 <span class="tile-top">
